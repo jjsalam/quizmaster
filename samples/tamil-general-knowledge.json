@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0",
+  "title": "நம்மைச் சுற்றிய உலகம்",
+  "class": 5,
+  "subject": "பொது அறிவு",
+  "topic": "நம்மைச் சுற்றிய உலகம்",
+  "medium": "ta",
+  "teacherName": "",
+  "schoolName": "",
+  "sourceStatus": "unverified",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "question": "பூமியின் இயற்கைத் துணைக்கோள் எது?",
+      "options": [
+        "நிலா",
+        "செவ்வாய்",
+        "சூரியன்",
+        "வெள்ளி"
+      ],
+      "correctAnswer": 0,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "question": "தமிழ்நாட்டின் தலைநகர் எது?",
+      "options": [
+        "மதுரை",
+        "சென்னை",
+        "திருச்சி",
+        "கோவை"
+      ],
+      "correctAnswer": 1,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "question": "ஒரு வாரத்தில் எத்தனை நாட்கள் உள்ளன?",
+      "options": [
+        "ஐந்து",
+        "ஆறு",
+        "ஏழு",
+        "எட்டு"
+      ],
+      "correctAnswer": 2,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "question": "திசைகளைக் கண்டறிய உதவும் கருவி எது?",
+      "options": [
+        "வெப்பமானி",
+        "கடிகாரம்",
+        "தராசு",
+        "திசைகாட்டி"
+      ],
+      "correctAnswer": 3,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "question": "மிகப் பெரிய பெருங்கடல் எது?",
+      "options": [
+        "பசிபிக்",
+        "இந்திய",
+        "ஆர்க்டிக்",
+        "அட்லாண்டிக்"
+      ],
+      "correctAnswer": 0,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "question": "இந்தியாவின் தேசியப் பறவை எது?",
+      "options": [
+        "கிளி",
+        "மயில்",
+        "புறா",
+        "காகம்"
+      ],
+      "correctAnswer": 1,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "question": "சூரியக் குடும்பத்தில் நாம் வாழும் கோள் எது?",
+      "options": [
+        "சனி",
+        "புதன்",
+        "பூமி",
+        "செவ்வாய்"
+      ],
+      "correctAnswer": 2,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "question": "ஒரு மணி நேரத்தில் எத்தனை நிமிடங்கள் உள்ளன?",
+      "options": [
+        "24",
+        "30",
+        "45",
+        "60"
+      ],
+      "correctAnswer": 3,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q9",
+      "type": "true_false",
+      "question": "பனிக்கட்டி என்பது நீரின் திட நிலை.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": 0,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q10",
+      "type": "true_false",
+      "question": "ஒலியைக் கேட்க உதவும் உறுப்பு கண்.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": 1,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    }
+  ]
+}

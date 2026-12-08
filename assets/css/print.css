@@ -1,0 +1,79 @@
+@page {
+  size: A4;
+  margin: 16mm;
+}
+@media print {
+  body {
+    background: white;
+    color: #111;
+    font-family: "Nirmala UI", Arial, sans-serif;
+  }
+  #app,
+  #notices,
+  .skip {
+    display: none !important;
+  }
+  #print {
+    display: block;
+  }
+  .print-brand {
+    font-weight: 700;
+    color: #165e55;
+    border-bottom: 2px solid #165e55;
+    padding-bottom: 8pt;
+  }
+  #print h1 {
+    font-size: 20pt;
+    margin: 12pt 0;
+  }
+  #print h2 {
+    font-size: 15pt;
+  }
+  #print h3 {
+    font-size: 11pt;
+  }
+  #print p,
+  #print li,
+  #print td,
+  #print th {
+    font-size: 10pt;
+    color: #111;
+  }
+  #print ol {
+    padding-left: 24pt;
+  }
+  .print-question,
+  tr,
+  .score-row {
+    break-inside: avoid;
+  }
+  .table-wrap {
+    overflow: visible;
+  }
+  .panel {
+    padding: 0;
+    border: 0;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .stat {
+    padding: 5pt;
+  }
+  .stat strong {
+    font-size: 15pt;
+  }
+  .winner {
+    border: 1px solid;
+  }
+  .print-question {
+    margin: 12pt 0;
+  }
+  .print-question li {
+    margin: 2pt 0;
+  }
+  thead {
+    display: table-header-group;
+  }
+}
