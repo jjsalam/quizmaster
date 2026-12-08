@@ -111,6 +111,7 @@ async function render() {
     ),
     row(
       div("connection", el("span", { class: "dot" }), el("span", { id: "conn" }, conn())),
+      !STANDALONE && !isInstalled() && button(t("Install short"), installApp, "language", "backup"),
       button(
         settings.lang === "ta" ? "English" : "தமிழ்",
         () => {
@@ -401,6 +402,16 @@ function helpPage() {
     ),
   );
 }
+async function installApp() {
+  if (installEvent) {
+    const e = installEvent;
+    installEvent = null;
+    await e.prompt();
+    await e.userChoice;
+    return;
+  }
+  notify(t(/iphone|ipad|ipod/i.test(navigator.userAgent) ? "Install iOS" : "Install other"));
+}
 function isInstalled() {
   return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 }
@@ -409,18 +420,7 @@ function installPanel() {
   if (isInstalled()) kids.push(notice(t("Installed note")));
   else if (installEvent)
     kids.push(
-      button(
-        t("Install app"),
-        async () => {
-          const e = installEvent;
-          installEvent = null;
-          await e.prompt();
-          await e.userChoice;
-          render();
-        },
-        "primary",
-        "backup",
-      ),
+      button(t("Install app"), installApp, "primary", "backup"),
     );
   else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) kids.push(notice(t("Install iOS")));
   else kids.push(notice(t("Install other")));
@@ -612,7 +612,7 @@ window.addEventListener("beforeinstallprompt", (e) => {
 });
 window.addEventListener("appinstalled", () => {
   installEvent = null;
-  if (page === "Settings") render();
+  render();
 });
 window.addEventListener("online", statusUpdate);
 window.addEventListener("offline", statusUpdate);

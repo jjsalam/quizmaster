@@ -1,6 +1,7 @@
 "use strict";
 const DICT = {
   "Install app": "செயலியை நிறுவு",
+  "Install short": "நிறுவு",
   "Installed note": "செயலி நிறுவப்பட்டுள்ளது. இணையம் இல்லாமலும் பயன்படுத்தலாம்; தரவு இந்தச் சாதனத்திலேயே சேமிக்கப்படும்.",
   "Install iOS": "நிறுவ: Safari-இல் Share பொத்தானை அழுத்தி 'Add to Home Screen' தேர்ந்தெடுக்கவும்.",
   "Install other": "நிறுவ: உலாவி மெனுவில் 'Install app' அல்லது 'Add to Home screen' தேர்ந்தெடுக்கவும்.",
@@ -272,6 +273,7 @@ const DICT = {
 };
 const EN = {
   "Install app": "Install app",
+  "Install short": "Install",
   "Installed note": "App installed. It works offline and your data stays on this device.",
   "Install iOS": "To install: tap Share in Safari, then 'Add to Home Screen'.",
   "Install other": "To install: use 'Install app' or 'Add to Home screen' in your browser menu.",
