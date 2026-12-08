@@ -1,0 +1,3774 @@
+<!doctype html>
+<html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1930"><title>AI வகுப்பறை · Quiz Master</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMzMGM2YWEiLz48cGF0aCBkPSJNMTAgMTlxMTEtNCAxOSAzdjI2cS04LTctMTktNHptNDQgMHEtMTEtNC0xOSAzdjI2cTgtNyAxOS00eiIgZmlsbD0iIzA5MmIzNiIvPjxwYXRoIGQ9Im0zOCA3LTEyIDE5aDhsLTUgMTIgMTctMjFoLTl6IiBmaWxsPSIjZmZmIi8+PC9zdmc+DQo="><style>* {
+  box-sizing: border-box;
+}
+:root {
+  --navy: #0b1930;
+  --ink: #142e40;
+  --muted: #526875;
+  --teal: #06796e;
+  --border: #d9e4e5;
+  --bg: #f5f8f8;
+  --radius: 15px;
+  font-family: "Nirmala UI", "Noto Sans Tamil", Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+}
+html[lang="en"] {
+  font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+a,
+label,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+button,
+a {
+  cursor: pointer;
+}
+a {
+  color: var(--teal);
+}
+button:disabled {
+  opacity: 0.57;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+button {
+  color: inherit;
+}
+p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(24px, 3vw, 39px);
+  line-height: 1.35;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  margin: 26px 0 13px;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.55;
+}
+small {
+  color: var(--muted);
+}
+#app {
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  min-height: 100vh;
+}
+main {
+  min-width: 0;
+  outline: none;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: #0d2435;
+  color: #effaf8;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 15px;
+  z-index: 3;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 0 6px 26px;
+}
+.brand strong {
+  font-size: 17px;
+  display: block;
+}
+.brand small {
+  font:
+    700 10px/2 "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.23em;
+  color: #96c6bd;
+}
+.brand img {
+  border-radius: 11px;
+}
+.sidebar nav {
+  display: grid;
+  gap: 4px;
+  overflow: auto;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  border: 1px solid #cbdcdd;
+  border-radius: 9px;
+  background: white;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.55;
+}
+.btn:hover:not(:disabled) {
+  border-color: #609e97;
+  background: #eff9f6;
+}
+.btn.nav {
+  background: transparent;
+  color: #d7e5ed;
+  border: 0;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 12px;
+  line-height: 1.6;
+  gap: 12px;
+}
+.btn.nav:hover,
+.btn.nav.active {
+  background: #1a3a49;
+  color: white;
+}
+.btn.nav.active {
+  background: #124b50;
+  color: #adefe0;
+  box-shadow: inset 3px 0 #61dabd;
+}
+.sidebar hr {
+  border: 0;
+  border-top: 1px solid #334858;
+  margin: 16px 10px;
+}
+.side-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #b1c5cf;
+  padding: 20px 8px 0;
+}
+.side-foot small {
+  margin-left: auto;
+  color: #b1c5cf;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38ba96;
+  display: inline-block;
+  flex: none;
+}
+.topbar {
+  min-height: 67px;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px clamp(14px, 3vw, 42px);
+  gap: 12px;
+}
+.crumb,
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+.crumb svg {
+  color: #558078;
+  width: 18px;
+}
+.crumb-tail {
+  color: var(--muted);
+}
+.connection {
+  color: #42695f;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.topbar .actions {
+  margin: 0;
+}
+.language {
+  font-size: 13px;
+  min-height: 35px;
+  padding: 4px 10px;
+}
+.inner {
+  max-width: 1550px;
+  margin: auto;
+  padding: 24px clamp(15px, 3vw, 44px) 50px;
+}
+.hero {
+  background: linear-gradient(108deg, #102c3e, #11434c);
+  border-radius: 19px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  min-height: 219px;
+  display: flex;
+  align-items: center;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 69%;
+  padding: 24px 0 26px 30px;
+}
+.hero-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.055em;
+  font-weight: 700;
+  color: #acecda;
+}
+.hero-label svg {
+  width: 16px;
+}
+.hero h1 {
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 750;
+  margin: 8px 0 4px;
+  letter-spacing: -0.045em;
+}
+.hero p {
+  color: #cde3e2;
+  margin: 4px 0 13px;
+}
+.hero-art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 39%;
+  object-fit: contain;
+}
+.actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 15px 0;
+}
+.hero .actions {
+  margin: 12px 0 0;
+}
+.primary,
+.btn.primary:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+.primary-light,
+.btn.primary-light:hover {
+  background: #80e4c9;
+  color: #0d3436;
+  border-color: transparent;
+}
+.hero-link,
+.btn.hero-link:hover {
+  color: #fff;
+  border-color: #759092;
+  background: #ffffff0b;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 17px 0 24px;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px 18px;
+}
+.stat-icon,
+.tile-icon {
+  width: 41px;
+  height: 41px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: #e4f5ee;
+  color: #087566;
+  flex: none;
+}
+.stat:nth-child(2) .stat-icon,
+.violet {
+  background: #eeeafb;
+  color: #7150aa;
+}
+.stat:nth-child(3) .stat-icon,
+.sky {
+  background: #e5effd;
+  color: #345fa1;
+}
+.stat strong {
+  display: block;
+  font:
+    700 26px/1.2 "Segoe UI",
+    sans-serif;
+}
+.stat span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.quick,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+.quick-card {
+  min-height: 75px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: start;
+  padding: 13px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.quick-card > svg {
+  width: 14px;
+  color: #81969f;
+  margin-left: auto;
+}
+.quick-card:hover,
+.sample:hover {
+  border-color: #73aca3;
+}
+.sand {
+  background: #faf0d9;
+  color: #916a18;
+}
+.rose {
+  background: #f9e8ea;
+  color: #a2485b;
+}
+.mint {
+  background: #e6f0f1;
+  color: #396c74;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.section-head small {
+  font-size: 12px;
+}
+.section-head > h2 {
+  margin: 22px 0 12px;
+}
+.sample {
+  border: 1px solid var(--border);
+  border-top: 3px solid #67ad8c;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #edf7f1, #fff 65%);
+  padding: 16px;
+}
+.sample1 {
+  border-top-color: #ab9ad8;
+  background: linear-gradient(135deg, #f3f0fa, #fff 65%);
+}
+.sample2 {
+  border-top-color: #dea965;
+  background: linear-gradient(135deg, #fbf4e8, #fff 65%);
+}
+.sample1 .tile-icon {
+  background: #e9e2f6;
+  color: #6b5493;
+}
+.sample2 .tile-icon {
+  background: #f7eacb;
+  color: #926624;
+}
+.sample-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.pill {
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: #516571;
+  background: #fff;
+}
+.sample p,
+.quiz-card p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+.sample .actions {
+  margin: 7px 0 0;
+}
+.btn.link {
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  padding: 5px 4px;
+  min-height: 34px;
+}
+.link svg {
+  width: 15px;
+}
+.getting {
+  padding: 2px 0;
+}
+.page-title p {
+  margin: 7px 0 16px;
+}
+.panel,
+.stage {
+  padding: 20px;
+  margin: 15px 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.panel h2:first-child,
+.page-title h1 {
+  margin-top: 0;
+}
+.formgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 13px;
+  margin: 12px 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid #b7cbcd;
+  border-radius: 7px;
+  background: #fff;
+  min-height: 42px;
+  color: var(--ink);
+  padding: 9px;
+  font-weight: 400;
+}
+.field input[type="checkbox"],
+.checkrow input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  accent-color: var(--teal);
+}
+textarea {
+  resize: vertical;
+}
+.note,
+.winner {
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: #e9f3f1;
+  border-left: 3px solid #158878;
+  color: #244a49;
+  margin: 12px 0;
+  line-height: 1.65;
+}
+.checkrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+.danger,
+.btn.link.danger {
+  color: #a32c39;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+th,
+td {
+  font-size: 14px;
+  padding: 9px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+th {
+  background: #eaf2f2;
+}
+li {
+  margin: 7px 0;
+}
+progress {
+  accent-color: #14957e;
+  width: 100%;
+  height: 9px;
+}
+.stage {
+  background: #102d40;
+  color: white;
+  padding: clamp(18px, 3vw, 40px);
+}
+.stage p {
+  color: #cbdedc;
+}
+.stage h1 {
+  margin: 18px 0 24px;
+}
+.stage-team {
+  font-weight: 650;
+}
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  min-height: 72px;
+  padding: 12px;
+  text-align: left;
+  font-size: clamp(18px, 2.2vw, 30px);
+  color: white;
+  overflow-wrap: anywhere;
+}
+.answer b {
+  border-radius: 8px;
+  background: #0003;
+  padding: 4px 12px;
+}
+.answer:disabled {
+  opacity: 1;
+}
+.answer.selected {
+  border-style: dashed;
+  border-color: white;
+}
+.answer.correct {
+  border: 3px solid #adffcd;
+}
+.a0 {
+  background: #ae3c4c;
+}
+.a1 {
+  background: #295fa5;
+}
+.a2 {
+  background: #87621b;
+}
+.a3 {
+  background: #79549c;
+}
+.score-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 9px;
+}
+.score-row span {
+  min-width: 90px;
+}
+.report-stats {
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+}
+.mobile,
+#print {
+  display: none;
+}
+#notices:not(:empty) {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 20px;
+  background: #124d46;
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px #0002;
+  z-index: 12;
+  max-width: min(92vw, 650px);
+  width: max-content;
+}
+#notices.error {
+  background: #972b3a;
+}
+.skip {
+  position: absolute;
+  top: -80px;
+  z-index: 10;
+}
+.skip:focus {
+  top: 5px;
+  background: white;
+  padding: 10px;
+}
+.instructions {
+  line-height: 1.65;
+}
+.hero-copy,
+.quiz-card,
+.quick-card b {
+  min-width: 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.field:has(textarea) {
+  grid-column: 1/-1;
+}
+@media (min-width: 1550px) {
+  .hero {
+    min-height: 255px;
+  }
+  .hero-copy {
+    padding-left: 40px;
+  }
+  .quick-card {
+    min-height: 88px;
+  }
+  .sample {
+    padding: 21px;
+  }
+}
+@media (max-width: 1100px) {
+  #app {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 20px 9px;
+  }
+  .quick,
+  .cards {
+    gap: 9px;
+  }
+  .quick-card {
+    padding: 10px;
+    gap: 7px;
+  }
+  .quick-card b {
+    font-size: 13px;
+  }
+  .quick-card > svg {
+    display: none;
+  }
+  .hero-copy {
+    padding-left: 20px;
+  }
+  .crumb-tail {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  #app {
+    display: block;
+  }
+  .sidebar {
+    display: none;
+  }
+  .sidebar.open {
+    display: flex;
+    position: fixed;
+    left: 0;
+    top: 62px;
+    bottom: 0;
+    height: auto;
+    width: 240px;
+    box-shadow: 8px 10px 25px #19303840;
+  }
+  .mobile {
+    display: flex;
+    font-size: 0;
+    gap: 0;
+    padding: 7px;
+    min-height: 36px;
+  }
+  .topbar {
+    min-height: 62px;
+  }
+  .crumb > svg {
+    display: none;
+  }
+  .inner {
+    padding-top: 16px;
+  }
+  .hero-copy {
+    max-width: 70%;
+  }
+  .quick,
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .crumb b {
+    font-size: 11px;
+  }
+  .connection {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .topbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .topbar .actions {
+    gap: 7px;
+  }
+  .hero {
+    min-height: 182px;
+  }
+  .hero-art {
+    width: 39%;
+    opacity: 0.83;
+    right: -3%;
+    height: 80%;
+  }
+  .hero-copy {
+    padding: 17px 13px;
+    max-width: 100%;
+  }
+  .hero h1 {
+    max-width: 75%;
+    font-size: 24px;
+  }
+  .hero p {
+    max-width: 70%;
+    font-size: 12px;
+  }
+  .hero .btn {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .hero .actions {
+    gap: 6px;
+  }
+  .stats {
+    gap: 6px;
+    margin: 12px 0 17px;
+  }
+  .stat {
+    display: block;
+    padding: 9px;
+    border-radius: 9px;
+  }
+  .stat-icon {
+    width: 29px;
+    height: 29px;
+    margin-bottom: 4px;
+  }
+  .stat-icon svg {
+    width: 17px;
+  }
+  .stat strong {
+    font-size: 22px;
+  }
+  .stat span {
+    font-size: 11px;
+  }
+  .quick-card {
+    min-height: 76px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .quick-card b {
+    font-size: 12px;
+  }
+  .quick-card .tile-icon {
+    width: 29px;
+    height: 29px;
+  }
+  .quick-card .tile-icon svg {
+    width: 17px;
+  }
+  .cards,
+  .answers,
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+  .section-head {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .section-head small {
+    margin-bottom: 12px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .btn {
+    font-size: 13px;
+  }
+  .inner {
+    padding-inline: 12px;
+  }
+  .section-head h2,
+  h2 {
+    font-size: 18px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+  .stat.report-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sample {
+    padding: 13px;
+  }
+  .answers {
+    gap: 8px;
+  }
+  .answer {
+    min-height: 54px;
+  }
+  .actions .field {
+    max-width: 100%;
+  }
+  .section-head .field {
+    margin: 5px 0;
+  }
+  .hero-copy .actions {
+    position: relative;
+  }
+  .sidebar .btn {
+    font-size: 14px;
+  }
+}
+:fullscreen .presenting #app {
+  display: block;
+}
+:fullscreen .presenting .sidebar,
+:fullscreen .presenting .topbar {
+  display: none;
+}
+:fullscreen .presenting .inner {
+  max-width: 1500px;
+  padding-top: 4px;
+}
+:fullscreen .presenting .stage h1 {
+  font-size: clamp(32px, 3.6vw, 64px);
+}
+:fullscreen .presenting .answer {
+  font-size: clamp(22px, 2.4vw, 42px);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style><style>@page {
+  size: A4;
+  margin: 16mm;
+}
+@media print {
+  body {
+    background: white;
+    color: #111;
+    font-family: "Nirmala UI", Arial, sans-serif;
+  }
+  #app,
+  #notices,
+  .skip {
+    display: none !important;
+  }
+  #print {
+    display: block;
+  }
+  .print-brand {
+    font-weight: 700;
+    color: #165e55;
+    border-bottom: 2px solid #165e55;
+    padding-bottom: 8pt;
+  }
+  #print h1 {
+    font-size: 20pt;
+    margin: 12pt 0;
+  }
+  #print h2 {
+    font-size: 15pt;
+  }
+  #print h3 {
+    font-size: 11pt;
+  }
+  #print p,
+  #print li,
+  #print td,
+  #print th {
+    font-size: 10pt;
+    color: #111;
+  }
+  #print ol {
+    padding-left: 24pt;
+  }
+  .print-question,
+  tr,
+  .score-row {
+    break-inside: avoid;
+  }
+  .table-wrap {
+    overflow: visible;
+  }
+  .panel {
+    padding: 0;
+    border: 0;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .stat {
+    padding: 5pt;
+  }
+  .stat strong {
+    font-size: 15pt;
+  }
+  .winner {
+    border: 1px solid;
+  }
+  .print-question {
+    margin: 12pt 0;
+  }
+  .print-question li {
+    margin: 2pt 0;
+  }
+  thead {
+    display: table-header-group;
+  }
+}
+</style></head><body><a class="skip" href="#main">Skip / உள்ளடக்கம்</a><div id="app"></div><div id="notices" role="status" aria-live="polite"></div><div id="print"></div>
+<script>const SAMPLES = [{"schemaVersion":"1.0","title":"ஒளிச்சேர்க்கை","class":7,"subject":"அறிவியல்","topic":"ஒளிச்சேர்க்கை","medium":"ta","teacherName":"","schoolName":"","sourceStatus":"unverified","questions":[{"id":"q1","type":"mcq","question":"தாவரத்தின் எந்தப் பகுதி பெரும்பாலும் உணவு தயாரிக்கிறது?","options":["இலை","வேர்","விதை","பூ"],"correctAnswer":0,"explanation":"","marks":10,"timeLimit":20},{"id":"q2","type":"mcq","question":"இலைக்குப் பச்சை நிறம் தரும் நிறமி எது?","options":["நீர்","பச்சையம்","மாவுச்சத்து","சர்க்கரை"],"correctAnswer":1,"explanation":"","marks":10,"timeLimit":20},{"id":"q3","type":"mcq","question":"ஒளிச்சேர்க்கைக்கு ஆற்றல் தருவது எது?","options":["மண்","காற்று","சூரிய ஒளி","உப்பு"],"correctAnswer":2,"explanation":"","marks":10,"timeLimit":20},{"id":"q4","type":"mcq","question":"இலை காற்றிலிருந்து எந்த வாயுவை எடுத்துக்கொள்கிறது?","options":["ஆக்சிஜன்","நைட்ரஜன்","ஹீலியம்","கார்பன் டைஆக்சைடு"],"correctAnswer":3,"explanation":"","marks":10,"timeLimit":20},{"id":"q5","type":"mcq","question":"தாவரம் மண்ணிலிருந்து நீரை உறிஞ்சும் பகுதி எது?","options":["வேர்","பூ","பழம்","மொட்டு"],"correctAnswer":0,"explanation":"","marks":10,"timeLimit":20},{"id":"q6","type":"mcq","question":"ஒளிச்சேர்க்கையின்போது வெளியேறும் வாயு எது?","options":["நைட்ரஜன்","ஆக்சிஜன்","ஹைட்ரஜன்","ஹீலியம்"],"correctAnswer":1,"explanation":"","marks":10,"timeLimit":20},{"id":"q7","type":"mcq","question":"ஒளிச்சேர்க்கையின்போது உருவாகும் எளிய சர்க்கரை எது?","options":["புரதம்","கொழுப்பு","குளுக்கோஸ்","உப்பு"],"correctAnswer":2,"explanation":"","marks":10,"timeLimit":20},{"id":"q8","type":"mcq","question":"இலையில் வாயுப் பரிமாற்றத்திற்கு உதவுவது எது?","options":["விதைகள்","மகரந்தம்","இதழ்கள்","இலைத்துளைகள்"],"correctAnswer":3,"explanation":"","marks":10,"timeLimit":20},{"id":"q9","type":"true_false","question":"தாவரம் உணவை மாவுச்சத்தாகச் சேமிக்க முடியும்.","options":["True","False"],"correctAnswer":0,"explanation":"","marks":10,"timeLimit":20},{"id":"q10","type":"true_false","question":"ஒளிச்சேர்க்கைக்கு நீர் தேவையில்லை.","options":["True","False"],"correctAnswer":1,"explanation":"","marks":10,"timeLimit":20}]},{"schemaVersion":"1.0","title":"Exploring fractions","class":6,"subject":"Mathematics","topic":"Exploring fractions","medium":"en","teacherName":"","schoolName":"","sourceStatus":"unverified","questions":[{"id":"q1","type":"mcq","question":"Which fraction is equivalent to one half?","options":["2/4","1/4","3/4","2/3"],"correctAnswer":0,"explanation":"","marks":10,"timeLimit":20},{"id":"q2","type":"mcq","question":"What is 1/4 + 2/4?","options":["1/2","3/4","3/8","1/4"],"correctAnswer":1,"explanation":"","marks":10,"timeLimit":20},{"id":"q3","type":"mcq","question":"Which fraction is the smallest?","options":["1/2","1/3","1/8","1/4"],"correctAnswer":2,"explanation":"","marks":10,"timeLimit":20},{"id":"q4","type":"mcq","question":"What is 5/6 − 2/6 in simplest form?","options":["2/3","3/4","1/3","1/2"],"correctAnswer":3,"explanation":"","marks":10,"timeLimit":20},{"id":"q5","type":"mcq","question":"A ribbon is cut into five equal pieces. What fraction is one piece?","options":["1/5","5/1","1/4","5/5"],"correctAnswer":0,"explanation":"","marks":10,"timeLimit":20},{"id":"q6","type":"mcq","question":"What is 3/4 of 20?","options":["5","15","10","12"],"correctAnswer":1,"explanation":"","marks":10,"timeLimit":20},{"id":"q7","type":"mcq","question":"Which is an improper fraction?","options":["1/2","2/3","7/4","3/5"],"correctAnswer":2,"explanation":"","marks":10,"timeLimit":20},{"id":"q8","type":"mcq","question":"What is the denominator of 4/9?","options":["4","13","5","9"],"correctAnswer":3,"explanation":"","marks":10,"timeLimit":20},{"id":"q9","type":"true_false","question":"Two thirds is greater than one half.","options":["True","False"],"correctAnswer":0,"explanation":"","marks":10,"timeLimit":20},{"id":"q10","type":"true_false","question":"Three eighths equals three fourths.","options":["True","False"],"correctAnswer":1,"explanation":"","marks":10,"timeLimit":20}]},{"schemaVersion":"1.0","title":"நம்மைச் சுற்றிய உலகம்","class":5,"subject":"பொது அறிவு","topic":"நம்மைச் சுற்றிய உலகம்","medium":"ta","teacherName":"","schoolName":"","sourceStatus":"unverified","questions":[{"id":"q1","type":"mcq","question":"பூமியின் இயற்கைத் துணைக்கோள் எது?","options":["நிலா","செவ்வாய்","சூரியன்","வெள்ளி"],"correctAnswer":0,"explanation":"","marks":10,"timeLimit":20},{"id":"q2","type":"mcq","question":"தமிழ்நாட்டின் தலைநகர் எது?","options":["மதுரை","சென்னை","திருச்சி","கோவை"],"correctAnswer":1,"explanation":"","marks":10,"timeLimit":20},{"id":"q3","type":"mcq","question":"ஒரு வாரத்தில் எத்தனை நாட்கள் உள்ளன?","options":["ஐந்து","ஆறு","ஏழு","எட்டு"],"correctAnswer":2,"explanation":"","marks":10,"timeLimit":20},{"id":"q4","type":"mcq","question":"திசைகளைக் கண்டறிய உதவும் கருவி எது?","options":["வெப்பமானி","கடிகாரம்","தராசு","திசைகாட்டி"],"correctAnswer":3,"explanation":"","marks":10,"timeLimit":20},{"id":"q5","type":"mcq","question":"மிகப் பெரிய பெருங்கடல் எது?","options":["பசிபிக்","இந்திய","ஆர்க்டிக்","அட்லாண்டிக்"],"correctAnswer":0,"explanation":"","marks":10,"timeLimit":20},{"id":"q6","type":"mcq","question":"இந்தியாவின் தேசியப் பறவை எது?","options":["கிளி","மயில்","புறா","காகம்"],"correctAnswer":1,"explanation":"","marks":10,"timeLimit":20},{"id":"q7","type":"mcq","question":"சூரியக் குடும்பத்தில் நாம் வாழும் கோள் எது?","options":["சனி","புதன்","பூமி","செவ்வாய்"],"correctAnswer":2,"explanation":"","marks":10,"timeLimit":20},{"id":"q8","type":"mcq","question":"ஒரு மணி நேரத்தில் எத்தனை நிமிடங்கள் உள்ளன?","options":["24","30","45","60"],"correctAnswer":3,"explanation":"","marks":10,"timeLimit":20},{"id":"q9","type":"true_false","question":"பனிக்கட்டி என்பது நீரின் திட நிலை.","options":["True","False"],"correctAnswer":0,"explanation":"","marks":10,"timeLimit":20},{"id":"q10","type":"true_false","question":"ஒலியைக் கேட்க உதவும் உறுப்பு கண்.","options":["True","False"],"correctAnswer":1,"explanation":"","marks":10,"timeLimit":20}]}];
+const STANDALONE=true;const BRAND="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMzMGM2YWEiLz48cGF0aCBkPSJNMTAgMTlxMTEtNCAxOSAzdjI2cS04LTctMTktNHptNDQgMHEtMTEtNC0xOSAzdjI2cTgtNyAxOS00eiIgZmlsbD0iIzA5MmIzNiIvPjxwYXRoIGQ9Im0zOCA3LTEyIDE5aDhsLTUgMTIgMTctMjFoLTl6IiBmaWxsPSIjZmZmIi8+PC9zdmc+DQo=",HERO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjMwIiBmaWxsPSJub25lIj48ZGVmcz48cGF0dGVybiBpZD0iZCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48Y2lyY2xlIHI9IjEiIGN4PSIyIiBjeT0iMiIgZmlsbD0iIzcxYzNjNyIgb3BhY2l0eT0iLjM4Ii8+PC9wYXR0ZXJuPjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2QpIiBkPSJNMCAwaDQwMHYyMzBIMHoiLz48ZyBzdHJva2U9IiMzODcyNzkiIG9wYWNpdHk9Ii44Ij48ZWxsaXBzZSBjeD0iMjM3IiBjeT0iMTIyIiByeD0iMTUwIiByeT0iNjgiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAyMzcgMTIyKSIvPjxjaXJjbGUgY3g9IjI0MCIgY3k9IjEyMCIgcj0iMTAwIiBzdHJva2UtZGFzaGFycmF5PSI0IDciLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTMgMjQ1IDExNSkiPjxyZWN0IHg9IjE2MyIgeT0iMzUiIHdpZHRoPSIxMzIiIGhlaWdodD0iMTY1IiByeD0iMTAiIGZpbGw9IiMxMzhiODciIHN0cm9rZT0iIzdjZTZkNSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKC05IDIyMCAxMTEpIj48cmVjdCB4PSIxMzkiIHk9IjI2IiB3aWR0aD0iMTM5IiBoZWlnaHQ9IjE3MiIgcng9IjExIiBmaWxsPSIjZWZmOGViIiBzdHJva2U9IiMwNzFkMmMiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xNTMgNDVoNDIiIHN0cm9rZT0iIzNjODM3NyIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHRleHQgeD0iMTUzIiB5PSI5NiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iNDUiIGZpbGw9IiMxNDM2NDUiPlF1aXo8L3RleHQ+PHBhdGggZD0iTTE1NSAxMDhoMTAwIiBzdHJva2U9IiM5ZWJmYmEiIHN0cm9rZS13aWR0aD0iMyIvPjxnIGZpbGw9IiNkMmU0ZGMiPjxyZWN0IHg9IjE1NCIgeT0iMTIyIiB3aWR0aD0iNDYiIGhlaWdodD0iMjMiIHJ4PSI1Ii8+PHJlY3QgeD0iMjA3IiB5PSIxMjIiIHdpZHRoPSI0NiIgaGVpZ2h0PSIyMyIgcng9IjUiLz48cmVjdCB4PSIxNTQiIHk9IjE1MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjIzIiByeD0iNSIvPjxyZWN0IHg9IjIwNyIgeT0iMTUyIiB3aWR0aD0iNDYiIGhlaWdodD0iMjMiIHJ4PSI1Ii8+PC9nPjxyZWN0IHg9IjIwNyIgeT0iMTIyIiB3aWR0aD0iNDYiIGhlaWdodD0iMjMiIHJ4PSI1IiBmaWxsPSIjNjlkNGI2Ii8+PGcgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMjQ0ODRiIj48dGV4dCB4PSIxNzIiIHk9IjEzOSI+QTwvdGV4dD48dGV4dCB4PSIyMjUiIHk9IjEzOSI+QjwvdGV4dD48dGV4dCB4PSIxNzIiIHk9IjE2OSI+QzwvdGV4dD48dGV4dCB4PSIyMjUiIHk9IjE2OSI+RDwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDEyIDI5OCAxNTkpIj48cmVjdCB4PSIyNjkiIHk9IjEzNCIgd2lkdGg9IjU0IiBoZWlnaHQ9IjUzIiByeD0iMTIiIGZpbGw9IiNmZmM0NWMiIHN0cm9rZT0iIzE3M2Q0MiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0ibTI4MiAxNTkgOSA4IDE4LTIyIiBzdHJva2U9IiMxOTNlM2UiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHN0cm9rZT0iIzk3ZGZkMCIgc3Ryb2tlLXdpZHRoPSIzIj48cGF0aCBkPSJNMTAxIDQ1djE4bS05LTloMThtMjExIDl2MTRtLTctN2gxNCIvPjxjaXJjbGUgY3g9IjEwMSIgY3k9IjE3NyIgcj0iNSIvPjwvZz48cGF0aCBkPSJtMzIxIDEwMCA5LTggMyAxMXoiIGZpbGw9IiNmZmE4OGIiLz48L3N2Zz4NCg==";
+"use strict";
+const Model = (() => {
+  const id = () =>
+    crypto.randomUUID?.() ||
+    Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(16)).join("-");
+  const clone = (x) => structuredClone(x);
+  const date = () => new Date().toISOString();
+  const record = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+  const int = (n, min, max) => Number.isSafeInteger(n) && n >= min && n <= max;
+  const activeMarkup = /<\s*(?:script|iframe|object|embed)\b|<[^>]*\s+on[a-z]+\s*=/i;
+  const string = (s, required = false) =>
+    typeof s === "string" && !activeMarkup.test(s) && (!required || !!s.trim());
+  const key = (s) => string(s, true) && s.length <= 200;
+  const stamp = (s) => string(s) && Number.isFinite(Date.parse(s));
+  const requireValue = (ok, field) => {
+    if (!ok) throw new Error(field);
+  };
+  function quiz(q, draft = false) {
+    requireValue(record(q) && q.schemaVersion === "1.0", "schemaVersion");
+    for (const k of ["title", "subject", "topic"]) requireValue(string(q[k], !draft), k);
+    for (const k of ["teacherName", "schoolName", "sourceStatus"])
+      requireValue(q[k] === undefined || string(q[k]), k);
+    requireValue(int(q.class, 1, 12), "class");
+    requireValue(["ta", "en"].includes(q.medium), "medium");
+    requireValue(Array.isArray(q.questions) && q.questions.length > 0, "questions");
+    const ids = new Set();
+    for (const [i, p] of q.questions.entries()) {
+      const check = (ok, k) => requireValue(ok, "Q" + (i + 1) + " · " + k);
+      check(record(p) && key(p.id) && !ids.has(p.id), "id");
+      ids.add(p.id);
+      check(["mcq", "true_false"].includes(p.type), "type");
+      check(string(p.question, !draft), "question");
+      check(
+        Array.isArray(p.options) &&
+          (p.type === "mcq" ? p.options.length >= 2 : p.options.length === 2) &&
+          p.options.every((s) => string(s, !draft)),
+        "options",
+      );
+      if (p.type === "true_false")
+        check(p.options[0] === "True" && p.options[1] === "False", "True / False");
+      check(int(p.correctAnswer, draft ? -1 : 0, p.options.length - 1), "correctAnswer");
+      check(p.explanation === undefined || string(p.explanation), "explanation");
+      check(int(p.marks, 1, 10000) || (draft && p.marks === 0), "marks (1–10000)");
+      check(int(p.timeLimit, 1, 3600) || (draft && p.timeLimit === 0), "timeLimit (1–3600)");
+    }
+    return q;
+  }
+  function parse(s) {
+    requireValue(typeof s === "string" && new Blob([s]).size <= 32 * 1024 * 1024, "32 MB");
+    return JSON.parse(s.trim().replace(/^\x60{3}(?:json)?\s*([\s\S]*?)\s*\x60{3}$/i, "$1"));
+  }
+  function parseQuizText(text) {
+    let data;
+    try {
+      data = parse(text);
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      // Rich-text copies can serialize indentation as HTML entities and
+      // Markdown hard breaks as a backslash immediately before the newline.
+      const cleaned = text
+        .replace(/^(?:[ \t]|&#x20;|&#32;|&nbsp;)+/gim, "")
+        .replace(/\\[ \t]*(?=\r?\n|$)/g, "");
+      if (cleaned === text) throw error;
+      data = parse(cleaned);
+    }
+    return quiz(data);
+  }
+  function plan(q, teams) {
+    return teams.map((name, i) => {
+      const turns = q.questions.filter((_, k) => k % teams.length === i);
+      return { name, turns: turns.length, max: turns.reduce((a, p) => a + p.marks, 0) };
+    });
+  }
+  function summarise(s) {
+    const teams = plan(s.quiz, s.teams).map((t) => ({
+      ...t,
+      score: 0,
+      correct: 0,
+      incorrect: 0,
+      skipped: t.turns,
+    }));
+    const seen = new Set();
+    for (const e of s.log) {
+      requireValue(record(e) && int(e.team, 0, teams.length - 1), "team");
+      const team = teams[e.team];
+      if (e.kind === "adjust") {
+        requireValue(int(e.delta, -10000, 10000) && e.delta !== 0, "adjustment");
+        team.score += e.delta;
+        continue;
+      }
+      requireValue(
+        e.kind === "answer" &&
+          int(e.index, 0, s.quiz.questions.length - 1) &&
+          !seen.has(e.index) &&
+          e.team === e.index % teams.length,
+        "response",
+      );
+      seen.add(e.index);
+      const p = s.quiz.questions[e.index];
+      requireValue(e.answer === null || int(e.answer, 0, p.options.length - 1), "answer");
+      const correct = e.answer === p.correctAnswer;
+      requireValue(e.delta === (correct ? p.marks : 0), "score");
+      if (e.answer !== null) {
+        team.skipped--;
+        team[correct ? "correct" : "incorrect"]++;
+      }
+      team.score += e.delta;
+    }
+    const best = Math.max(...teams.map((t) => t.score));
+    return { teams, winners: teams.filter((t) => t.score === best).map((t) => t.name) };
+  }
+  function session(s) {
+    requireValue(
+      record(s) && s.schemaVersion === "1.0" && s.kind === "session" && key(s.id) && stamp(s.date),
+      "session",
+    );
+    quiz(s.quiz);
+    requireValue(
+      Array.isArray(s.teams) &&
+        int(s.teams.length, 1, 8) &&
+        s.teams.every((n) => string(n, true)) &&
+        new Set(s.teams).size === s.teams.length,
+      "teams",
+    );
+    requireValue(Array.isArray(s.log), "log");
+    const derived = summarise(s);
+    requireValue(JSON.stringify(derived) === JSON.stringify(s.result), "result");
+    return s;
+  }
+  function saved(q, draft = false) {
+    quiz(q, draft);
+    requireValue(key(q.id) && stamp(q.createdAt) && stamp(q.updatedAt), "quiz ID / date");
+    if (draft && q.baseRevision != null) requireValue(stamp(q.baseRevision), "revision");
+    return q;
+  }
+  const defaults = {
+    lang: "ta",
+    medium: "ta",
+    teacherName: "",
+    schoolName: "",
+    district: "",
+    marks: 10,
+    timeLimit: 20,
+    sound: false,
+  };
+  function prefs(p) {
+    requireValue(
+      record(p) &&
+        ["ta", "en"].includes(p.lang) &&
+        ["ta", "en"].includes(p.medium) &&
+        typeof p.sound === "boolean" &&
+        int(p.marks, 1, 10000) &&
+        int(p.timeLimit, 1, 3600) &&
+        ["teacherName", "schoolName", "district"].every((k) => string(p[k])),
+      "settings",
+    );
+    return Object.fromEntries(Object.keys(defaults).map((k) => [k, p[k]]));
+  }
+  function backup(b) {
+    requireValue(
+      record(b) && b.kind === "backup" && b.schemaVersion === "1.0" && stamp(b.date),
+      "backup",
+    );
+    prefs(b.preferences);
+    for (const [k, fn] of [
+      ["quizzes", (q) => saved(q)],
+      ["drafts", (q) => saved(q, true)],
+      ["sessions", session],
+    ]) {
+      requireValue(Array.isArray(b[k]), k);
+      const ids = new Set();
+      for (const x of b[k]) {
+        fn(x);
+        requireValue(!ids.has(x.id), k + " ID");
+        ids.add(x.id);
+      }
+    }
+    return b;
+  }
+  function csv(rows) {
+    return (
+      "\uFEFF" +
+      rows
+        .map((row) =>
+          row
+            .map((v) => {
+              let s = String(v);
+              if (typeof v === "string" && /^\s*[=+@\-\t\r]/.test(s)) s = "'" + s;
+              return '"' + s.replaceAll('"', '""') + '"';
+            })
+            .join(","),
+        )
+        .join("\r\n")
+    );
+  }
+  return {
+    id,
+    clone,
+    date,
+    quiz,
+    parse,
+    parseQuizText,
+    plan,
+    summarise,
+    session,
+    saved,
+    defaults,
+    prefs,
+    backup,
+    csv,
+  };
+})();
+if (typeof module !== "undefined") module.exports = Model;
+
+"use strict";
+const Store = (() => {
+  const names = ["quizzes", "drafts", "sessions"];
+  const memory = Object.fromEntries(names.map((k) => [k, new Map()]));
+  let db = null;
+  async function open() {
+    try {
+      db = await new Promise((resolve, reject) => {
+        const req = indexedDB.open("ai-vagupparai-quiz-master", 1);
+        req.onupgradeneeded = () =>
+          names.forEach((k) => req.result.createObjectStore(k, { keyPath: "id" }));
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+        req.onblocked = () => reject(new Error("storage"));
+      });
+      db.onversionchange = () => {
+        db.close();
+        location.reload();
+      };
+    } catch {
+      db = null;
+    }
+  }
+  function tx(keys, mode, work) {
+    if (!db) return Promise.resolve().then(() => work(null));
+    return new Promise((resolve, reject) => {
+      const tr = db.transaction(keys, mode);
+      let value, reason;
+      const fail = (e) => {
+        reason = e;
+        tr.abort();
+      };
+      tr.oncomplete = () => resolve(value);
+      tr.onabort = () => reject(reason || tr.error || new Error("storage"));
+      try {
+        work(
+          tr,
+          (v) => {
+            value = v;
+          },
+          fail,
+        );
+      } catch (e) {
+        fail(e);
+      }
+    });
+  }
+  function all(k) {
+    return tx([k], "readonly", (tr, set) => {
+      if (!tr) return Model.clone([...memory[k].values()]);
+      const r = tr.objectStore(k).getAll();
+      r.onsuccess = () => set(r.result);
+    });
+  }
+  function put(k, row, expected = null) {
+    const check = (old) => {
+      if ((old?.updatedAt ?? (old ? "exists" : null)) !== expected) throw Error("conflict");
+    };
+    return tx([k], "readwrite", (tr, _, fail) => {
+      if (!tr) {
+        check(memory[k].get(row.id));
+        memory[k].set(row.id, Model.clone(row));
+        return;
+      }
+      const store = tr.objectStore(k),
+        r = store.get(row.id);
+      r.onsuccess = () => {
+        try {
+          check(r.result);
+          store.put(row);
+        } catch (e) {
+          fail(e);
+        }
+      };
+    });
+  }
+  function publishQuiz(q, previous, draftRevision) {
+    const check = (saved, draft) => {
+      if ((saved?.updatedAt ?? null) !== previous || (draft?.updatedAt ?? null) !== draftRevision)
+        throw Error("conflict");
+    };
+    return tx(["quizzes", "drafts"], "readwrite", (tr, _, fail) => {
+      if (!tr) {
+        check(memory.quizzes.get(q.id), memory.drafts.get(q.id));
+        memory.quizzes.set(q.id, Model.clone(q));
+        memory.drafts.delete(q.id);
+        return;
+      }
+      const quizzes = tr.objectStore("quizzes"),
+        drafts = tr.objectStore("drafts");
+      const saved = quizzes.get(q.id),
+        draft = drafts.get(q.id);
+      draft.onsuccess = () => {
+        try {
+          check(saved.result, draft.result);
+          quizzes.put(q);
+          drafts.delete(q.id);
+        } catch (e) {
+          fail(e);
+        }
+      };
+    });
+  }
+  function remove(k, id) {
+    return tx([k], "readwrite", (tr) => {
+      if (tr) tr.objectStore(k).delete(id);
+      else memory[k].delete(id);
+    });
+  }
+  function restore(b, replace) {
+    Model.backup(b);
+    function merged(old, row) {
+      if (!old || replace) return true;
+      if (JSON.stringify(old) !== JSON.stringify(row)) throw Error("conflict");
+      return false;
+    }
+    return tx(names, "readwrite", (tr, _, fail) => {
+      if (!tr) {
+        for (const k of names) for (const row of b[k]) merged(memory[k].get(row.id), row);
+        for (const k of names) {
+          if (replace) memory[k].clear();
+          for (const row of b[k]) memory[k].set(row.id, Model.clone(row));
+        }
+        return;
+      }
+      for (const k of names) {
+        const store = tr.objectStore(k);
+        if (replace) store.clear();
+        for (const row of b[k]) {
+          if (replace) {
+            store.put(row);
+            continue;
+          }
+          const r = store.get(row.id);
+          r.onsuccess = () => {
+            try {
+              if (merged(r.result, row)) store.add(row);
+            } catch (e) {
+              fail(e);
+            }
+          };
+        }
+      }
+    });
+  }
+  function snapshot(preferences) {
+    return tx(names, "readonly", (tr, set) => {
+      const b = {
+        schemaVersion: "1.0",
+        kind: "backup",
+        date: Model.date(),
+        preferences: { ...preferences },
+      };
+      for (const k of names) {
+        if (!tr) b[k] = Model.clone([...memory[k].values()]);
+        else {
+          const r = tr.objectStore(k).getAll();
+          r.onsuccess = () => {
+            b[k] = r.result;
+          };
+        }
+      }
+      if (!tr) return b;
+      set(b);
+    });
+  }
+  return {
+    open,
+    all,
+    put,
+    publishQuiz,
+    remove,
+    restore,
+    snapshot,
+    get persistent() {
+      return !!db;
+    },
+  };
+})();
+
+"use strict";
+const paths = {
+  home: "M3 10 12 3l9 7v10h-6v-6H9v6H3z",
+  plus: "M12 5v14M5 12h14",
+  book: "M3 5q5-2 9 2 4-4 9-2v14q-5-2-9 1-4-3-9-1z M12 7v13",
+  play: "m8 4 12 8-12 8z",
+  chart: "M4 20V5m0 15h17M8 16v-4m5 4V7m5 9v-6",
+  settings: "M3 7h7m4 0h7M3 17h11m4 0h3 M10 4v6m6 4v6",
+  help: "M9 8a3 3 0 1 1 5 2c-2 1-2 2-2 4m0 3v.1 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
+  backup: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
+  spark: "m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z",
+  upload: "M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5",
+  arrow: "M4 12h15m-6-6 6 6-6 6",
+  layers: "m2 8 10-5 10 5-10 5z M3 13l9 5 9-5M3 17l9 5 9-5",
+  clock: "M12 6v6l4 2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
+  check: "m3 12 6 6L21 5",
+  menu: "M3 6h18M3 12h18M3 18h18",
+  lang: "M2 5h13M8 2v3M4 8q3 7 9 9M12 6q-1 7-9 12m11 2 4-11 4 11m-7-3h6",
+  monitor: "M2 4h20v13H2z M12 17v4m-5 0h10",
+  leaf: "M4 20q0-15 17-16-1 17-16 14m0 0L16 9",
+  math: "M4 7h7M7.5 3.5v7M14 7h7M4 16l6 6m0-6-6 6m10-5h7m-7 4h7",
+  globe: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M2 12h20M12 2q-9 10 0 20 9-10 0-20",
+  chevron: "m9 5 7 7-7 7",
+  list: "M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1",
+};
+function icon(name) {
+  const ns = "http://www.w3.org/2000/svg",
+    v = document.createElementNS(ns, "svg"),
+    p = document.createElementNS(ns, "path");
+  for (const [k, val] of Object.entries({
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "aria-hidden": "true",
+  }))
+    v.setAttribute(k, val);
+  p.setAttribute("d", paths[name] || paths.book);
+  v.append(p);
+  return v;
+}
+function el(tag, attrs = {}, ...children) {
+  const n = document.createElement(tag);
+  for (const [key, v] of Object.entries(attrs)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (key === "class") n.className = v;
+    else if (key.startsWith("on")) n.addEventListener(key.slice(2), v);
+    else if (key === "checked" || key === "disabled") n[key] = v;
+    else n.setAttribute(key, v);
+  }
+  for (const c of children.flat(Infinity))
+    if (c !== undefined && c !== null && c !== false) n.append(c);
+  return n;
+}
+const div = (cls, ...kids) => el("div", { class: cls }, ...kids);
+const heading = (s, sub) => div("page-title", el("h1", {}, s), sub && el("p", {}, sub));
+function button(label, fn, cls = "", symbol) {
+  return el(
+    "button",
+    {
+      type: "button",
+      class: "btn " + cls,
+      onclick: async (e) => {
+        const b = e.currentTarget;
+        if (b.dataset.busy) return;
+        b.dataset.busy = "1";
+        try {
+          await fn(e);
+        } catch (err) {
+          notify(errorText(err), true);
+        } finally {
+          delete b.dataset.busy;
+        }
+      },
+    },
+    symbol && icon(symbol),
+    label,
+  );
+}
+function field(label, input) {
+  input.setAttribute("aria-label", label);
+  return el("label", { class: "field" }, el("span", {}, label), input);
+}
+function input(v = "", type = "text", attrs = {}) {
+  const n = el("input", { type, ...attrs });
+  n.value = v;
+  return n;
+}
+function select(options, value) {
+  const s = el("select");
+  for (const [v, label] of options) s.append(el("option", { value: v }, label));
+  s.value = String(value);
+  return s;
+}
+function area(v = "", attrs = {}) {
+  const n = el("textarea", attrs);
+  n.value = v;
+  return n;
+}
+function notice(s) {
+  return div("note", s);
+}
+let toastTimer;
+document.addEventListener("input", () => {
+  const n = document.querySelector("#notices.error");
+  if (n) n.textContent = "";
+});
+function notify(s, bad = false) {
+  const n = document.querySelector("#notices");
+  n.textContent = s;
+  n.className = bad ? "error" : "success";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (n.textContent = ""), 6500);
+}
+function errorText(e) {
+  const msg = e?.message || String(e);
+  if (msg === "conflict") return t("Conflict");
+  if (e?.name === "QuotaExceededError") return t("Quota");
+  if (e instanceof SyntaxError) return t("Invalid JSON");
+  return (
+    t("Check data") +
+    " · " +
+    msg
+      .split(" · ")
+      .map((v) => t(v))
+      .join(" · ")
+  );
+}
+function optionLabel(index) {
+  let label = "";
+  for (let n = index + 1; n > 0; n = Math.floor((n - 1) / 26)) {
+    label = String.fromCharCode(65 + ((n - 1) % 26)) + label;
+  }
+  return label;
+}
+function optionsText(q, p) {
+  return p.type === "true_false"
+    ? q.medium === "ta"
+      ? ["சரி", "தவறு"]
+      : ["True", "False"]
+    : p.options;
+}
+function download(name, data, type) {
+  const link = el("a", {
+    download: name,
+    href: URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type })),
+  });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+function safeName(s) {
+  return String(s)
+    .replace(/[^\p{L}\p{M}\p{N}_-]+/gu, "_")
+    .slice(0, 90);
+}
+function jsonFile(name, obj) {
+  download(
+    "AI_Vagupparai_" + safeName(name) + ".json",
+    JSON.stringify(obj, null, 2),
+    "application/json",
+  );
+}
+function exportQuiz(q) {
+  Model.quiz(q);
+  jsonFile("Class" + q.class + "_" + q.subject + "_" + q.title, q);
+}
+async function fileText(file) {
+  if (!file || file.size > 32 * 1024 * 1024) throw Error("32 MB");
+  return file.text();
+}
+function fileInput(fn, onSelect = () => {}) {
+  const n = input("", "file", { accept: ".json,application/json" });
+  let selection = 0;
+  n.onchange = async () => {
+    const file = n.files[0],
+      version = ++selection;
+    onSelect();
+    if (!file) return;
+    try {
+      const raw = await fileText(file);
+      if (version === selection) await fn(raw);
+    } catch (e) {
+      if (version === selection) notify(errorText(e), true);
+    } finally {
+      if (version === selection) n.value = "";
+    }
+  };
+  return n;
+}
+function persistRequest() {
+  try {
+    navigator.storage?.persist?.().catch(() => {});
+  } catch {}
+}
+const row = (...kids) => div("actions", ...kids);
+const grid = (...kids) => div("formgrid", ...kids);
+const title2 = (s) => el("h2", {}, s);
+function formatDate(s) {
+  return new Date(s).toLocaleDateString(settings.lang === "ta" ? "ta-IN" : "en-IN", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+"use strict";
+const DICT = {
+  "Add option": "விடை விருப்பம் சேர்",
+  "Remove option": "விடை விருப்பத்தை நீக்கு",
+  "Question source": "வினாக்களின் மூலம்",
+  "Create new questions": "புதிய வினாக்களை உருவாக்கு",
+  "Book Back questions only": "Book Back வினாக்கள் மட்டும்",
+  "Exercise types": "பயிற்சி வினா வகைகள்",
+  "Select at least one exercise type": "குறைந்தது ஒரு பயிற்சி வினா வகையைத் தேர்ந்தெடுக்கவும்",
+  "Book Back source text (optional)": "பாட இறுதிப் பயிற்சி உரை (விருப்பத்தேர்வு)",
+  "Paste the exercise text below, or attach the exercise pages in ChatGPT or Gemini after copying the prompt. Keep the choices provided for each question.": "பாட இறுதிப் பயிற்சி உரையை இங்கே ஒட்டவும். அல்லது வழிமுறையை நகலெடுத்த பிறகு ChatGPT அல்லது Gemini-இல் அந்தப் பக்கங்களைப் படம் அல்லது PDF ஆக இணைக்கவும். ஒவ்வொரு வினாவிலும் புத்தகத்தில் கொடுத்த விடை விருப்பங்கள் பயன்படுத்தப்படும்.",
+  "Fill in the blanks": "கோடிட்ட இடங்களை நிரப்புக",
+  "Matching": "பொருத்துக",
+  "One-word answers": "ஒரு சொல்லில் விடையளி",
+  "draft pending": "வரைவைச் சேமிக்க இயலவில்லை. திருத்தியில் JSON நகலைப் பதிவிறக்கவும்.",
+  "marks (1–10000)": "மதிப்பெண்கள் (1–10000)",
+  "timeLimit (1–3600)": "நேரம் (1–3600 விநாடிகள்)",
+  id: "தனித்துவ அடையாளம்",
+  score: "மதிப்பெண் பதிவு",
+  log: "அமர்வுப் பதிவுகள்",
+  response: "பதில் பதிவு",
+  "quiz ID / date": "வினாடி வினா அடையாளம் / தேதி",
+  schemaVersion: "கோப்பு வடிவப் பதிப்பு",
+  team: "அணி",
+  answer: "விடை",
+  revision: "திருத்தப்பட்ட நேரம்",
+  Home: "முகப்பு",
+  "Create Quiz": "வினாடி வினா உருவாக்கு",
+  "My Quizzes": "எனது வினாடி வினாக்கள்",
+  "Play Quiz": "வினாடி வினா நடத்து",
+  Results: "முடிவுகள்",
+  "Backup and Restore": "காப்பு மற்றும் மீட்பு",
+  Settings: "அமைப்புகள்",
+  Help: "உதவி",
+  Menu: "பட்டி",
+  Navigation: "வழிசெலுத்தல்",
+  "Teacher workspace": "ஆசிரியர் பணியிடம்",
+  "Offline edition": "இணையமில்லாப் பதிப்பு",
+  Offline: "இணைய இணைப்பு இல்லை",
+  "Offline ready": "இணையமின்றி பயன்படுத்தத் தயார்",
+  Online: "இணைய இணைப்பு உள்ளது",
+  "Free for teachers": "ஆசிரியர்களுக்கு இலவசம்",
+  Tagline: "கற்றலைக் கொண்டாட்டமாக மாற்றுவோம்!",
+  "Create new quiz": "புதிய வினாடி வினா",
+  "Play sample": "மாதிரியை நடத்து",
+  "AI Prompt": "AI வழிமுறை",
+  "Import Quiz": "வினாடி வினாவை இறக்குமதி செய்",
+  "Saved quizzes": "சேமித்த வினாடி வினாக்கள்",
+  "Total questions": "மொத்த வினாக்கள்",
+  "Completed sessions": "நிறைவடைந்த அமர்வுகள்",
+  "Quick actions": "விரைவுச் செயல்கள்",
+  "Sample quizzes": "மாதிரி வினாடி வினாக்கள்",
+  "Demo note": "பயிற்சி மாதிரிகள் · பாடநூலுடன் சரிபார்க்கப்படவில்லை",
+  "Getting started": "தொடங்குவது எப்படி?",
+  Workflow:
+    "ஒரு மாதிரியைத் தேர்வுசெய்து நடத்திப் பாருங்கள். பிறகு உங்கள் வினாக்களை உருவாக்கி, சேமித்து, வகுப்பில் பயன்படுத்துங்கள்.",
+  Class: "வகுப்பு",
+  questions: "வினாக்கள்",
+  Play: "நடத்து",
+  "Edit copy": "நகலைத் திருத்து",
+  Modified: "திருத்திய நாள்",
+  Edit: "திருத்து",
+  Duplicate: "நகல் உருவாக்கு",
+  "Download JSON": "வினாடி வினா JSON பதிவிறக்கு",
+  "Question paper": "வினாத்தாள்",
+  "Answer key": "விடைக்குறிப்பு",
+  Delete: "நீக்கு",
+  "Delete quiz?":
+    "இந்த வினாடி வினாவை நீக்கவா? ஏற்கெனவே நடத்திய அமர்வுகளின் முடிவுகள் தனியாகச் சேமிக்கப்பட்டுள்ளன.",
+  Newest: "புதியவை முதலில்",
+  Oldest: "பழையவை முதலில்",
+  "No quizzes":
+    "பொருந்தும் வினாடி வினாக்கள் இல்லை. புதிய ஒன்றை உருவாக்கலாம் அல்லது கீழே உள்ள மாதிரியைப் பயன்படுத்தலாம்.",
+  "Device notice":
+    "உங்கள் வினாடி வினாக்கள் இந்தச் சாதனத்தில் சேமிக்கப்படுகின்றன. பாதுகாப்பிற்காகக் காப்புக் கோப்பைப் பதிவிறக்குங்கள்.",
+  Search: "தேடு",
+  Subject: "பாடம்",
+  Medium: "பயிற்றுமொழி",
+  Sort: "வரிசை",
+  Drafts: "வரைவுகள்",
+  Untitled: "பெயரிடாத வரைவு",
+  "Delete draft?": "இந்த வரைவைக் கைவிடவா?",
+  "Help build":
+    "‘வினாடி வினா உருவாக்கு’ என்பதைத் திறக்கவும். வகுப்பு, பாடம், தலைப்பு, வினாக்கள், விடைகள் ஆகியவற்றை நிரப்பி முன்னோட்டத்தைச் சரிபார்க்கவும்.",
+  "Help AI":
+    "AI வழிமுறையை நகலெடுத்து ChatGPT அல்லது Gemini-இல் இடவும். தேவையெனில் அங்கேயே பாடநூல் PDF-ஐ இணைக்கவும். கிடைத்த JSON-ஐ இங்கே இறக்குமதி செய்து சரிபார்க்கவும்.",
+  "Help play":
+    "வகுப்பு அல்லது அணிப் போட்டியைத் தேர்வுசெய்க. ஆசிரியரின் திரையில் மாணவர்கள் சொன்ன விடையைப் பதிவு செய்யவும். இடைவெளி விசை நேரத்தை நிறுத்தும். அம்புக்குறிகள் வினாவை மாற்றும். R விடையைக் காட்டும். F முழுத்திரைக்கு மாற்றும்.",
+  "Help export":
+    "முடிவுகளை CSV அல்லது அமர்வு JSON ஆகப் பதிவிறக்கலாம். வினாத்தாள், விடைக்குறிப்பு, முடிவு அறிக்கை ஆகியவற்றை அச்சிடலாம் அல்லது PDF ஆகச் சேமிக்கலாம்.",
+  "Help offline":
+    "காப்புக் கோப்பையும் இணையமில்லாப் பதிப்பையும் பதிவிறக்குங்கள். வேறொரு சாதனத்தில் பதிப்பைத் திறந்து காப்புக் கோப்பை மீட்டெடுக்கலாம்.",
+  Privacy:
+    "உங்கள் வினாடி வினாக்களும் அறிக்கைகளும் இந்தச் சாதனத்திலேயே உள்ளன. அவற்றைச் சேவையகத்துக்கு அனுப்புவதில்லை.",
+  "Optional profile":
+    "ஆசிரியர், பள்ளி, மாவட்டம் ஆகியவை விருப்பத்தேர்வு. காலியாக விட்டும் பயன்படுத்தலாம்.",
+  teacherName: "ஆசிரியர் பெயர் (விருப்பத்தேர்வு)",
+  schoolName: "பள்ளி பெயர் (விருப்பத்தேர்வு)",
+  district: "மாவட்டம்",
+  lang: "இடைமுக மொழி",
+  medium: "பயிற்றுமொழி",
+  marks: "மதிப்பெண்கள்",
+  timeLimit: "நேரம் (விநாடிகள்)",
+  sound: "ஒலி",
+  "Save preferences": "அமைப்புகளைச் சேமி",
+  Saved: "சேமிக்கப்பட்டது",
+  "Download offline": "இணையமில்லாப் பதிப்பைப் பதிவிறக்கு",
+  "Clear data": "இந்தச் சாதனத்தின் தரவை அழி",
+  "Clear confirm":
+    "முதலில் காப்பு எடுக்கவும். அனைத்து வினாடி வினாக்கள், வரைவுகள், முடிவுகள் மற்றும் அமைப்புகளை இப்போது அழிக்கவா?",
+  Merge: "ஒன்றிணை",
+  Replace: "மாற்றியமை",
+  "Choose backup": "மீட்டெடுக்கக் காப்புக் கோப்பைத் தேர்ந்தெடுக்கவும்.",
+  "Restore backup": "காப்பை மீட்டெடு",
+  "Replace confirm":
+    "இந்தச் சாதனத்தின் எல்லாப் பதிவுகளையும் அமைப்புகளையும் காப்புக் கோப்பில் உள்ளவற்றால் மாற்றவா?",
+  Restored: "காப்பு மீட்டெடுக்கப்பட்டது",
+  "Complete backup": "முழுமையான காப்பு",
+  "Backup contents":
+    "வினாடி வினாக்கள், வரைவுகள், அமர்வு அறிக்கைகள் மற்றும் அமைப்புகள் ஒரே கோப்பில் கிடைக்கும்.",
+  "Download backup": "காப்புக் கோப்பைப் பதிவிறக்கு",
+  "Backup requested":
+    "காப்புக் கோப்பைப் பதிவிறக்கக் கோரியுள்ளீர்கள். கோப்பைப் பாதுகாப்பான இடத்தில் வையுங்கள்.",
+  "Merge detail":
+    "ஒன்றிணைத்தால் புதிய பதிவுகள் சேரும். ஒரே மாதிரியான பதிவுகள் தவிர்க்கப்படும். ஒரே அடையாளத்துடன் வெவ்வேறு தரவு இருந்தால் மீட்பு நிறுத்தப்படும். தற்போதைய அமைப்புகள் தொடரும்.",
+  "Backup file": "காப்புக் கோப்பு",
+  "Restore mode": "மீட்பு முறை",
+  Conflict: "வேறொரு பதிப்பு உள்ளது. தரவு பாதுகாக்கப்பட்டது. உங்கள் நகலைப் பதிவிறக்கி ஒப்பிடவும்.",
+  Quota: "சாதனச் சேமிப்பிடம் நிரம்பியுள்ளது. உடனே JSON கோப்பைப் பதிவிறக்கவும்.",
+  "Invalid JSON": "JSON வடிவம் சரியில்லை. முழுக் கோப்பையும் நகலெடுத்தீர்களா எனச் சரிபார்க்கவும்.",
+  "Check data": "இந்த விவரத்தைச் சரிபார்க்கவும்",
+  "Memory warning":
+    "தற்காலிகச் சேமிப்பு மட்டுமே கிடைக்கிறது. பக்கத்தை மூடும் முன் காப்புக் கோப்பைப் பதிவிறக்கவும்.",
+  "Preference warning": "இந்த உலாவியில் அமைப்புகளை நிரந்தரமாகச் சேமிக்க இயலவில்லை.",
+  Review: "முன்னோட்டம்",
+  "Team setup": "அமர்வு அமைப்பு",
+  Classroom: "வகுப்பறை",
+  Report: "முடிவு அறிக்கை",
+  "Draft note":
+    "உங்கள் மாற்றங்கள் வரைவாகச் சேமிக்கப்படும். வினாக்களைப் பார்த்து உறுதிசெய்த பிறகு தொகுப்பில் சேமிக்கலாம்.",
+  "New blank quiz": "புதிய வெற்று வினாடி வினா",
+  "Quiz details": "வினாடி வினா விவரங்கள்",
+  title: "வினாடி வினா பெயர்",
+  class: "வகுப்பு",
+  subject: "பாடம்",
+  topic: "பாடப்பகுதி",
+  "New question defaults": "புதிய வினாக்களுக்கான மதிப்பெண் மற்றும் நேரம்",
+  Questions: "வினாக்கள்",
+  "Jump to": "வினாவைத் தேர்ந்தெடு",
+  Question: "வினா",
+  "Multiple choice": "பலவுள் தெரிவு",
+  "True or false": "சரி அல்லது தவறு",
+  type: "வினா வகை",
+  question: "வினா",
+  Option: "விருப்பம்",
+  correctAnswer: "சரியான விடை",
+  "Choose answer": "விடையைத் தேர்ந்தெடு",
+  explanation: "விளக்கம் (விருப்பத்தேர்வு)",
+  "Add question": "வினா சேர்",
+  "Duplicate question": "வினாவை நகலெடு",
+  "Move up": "மேலே நகர்த்து",
+  "Move down": "கீழே நகர்த்து",
+  "Delete question": "வினாவை நீக்கு",
+  "Delete question?": "இந்த வினாவை நீக்கவா?",
+  "Preview quiz": "முன்னோட்டம் பார்",
+  "Saved backup reminder": "தொகுப்பில் சேமிக்கப்பட்டது. காப்புக் கோப்பைப் பதிவிறக்க மறக்காதீர்கள்.",
+  "Save to library": "எனது தொகுப்பில் சேமி",
+  "Play now": "இப்போது நடத்து",
+  "Review source": "பாடநூலுடன் ஒப்பிட்டு ஒவ்வொரு வினாவையும் சரியான விடையையும் சரிபார்க்கவும்.",
+  Reviewed: "வினாக்களையும் விடைகளையும் சரிபார்த்தேன்.",
+  "Review import": "சேமிக்கும் முன் ஆசிரியர் வினாக்களைத் திருத்திச் சரிபார்க்கலாம்.",
+  "Import help": "JSON கோப்பைத் தேர்ந்தெடுக்கவும் அல்லது AI வழங்கிய முழு JSON உரையை ஒட்டவும்.",
+  "Quiz file": "வினாடி வினா கோப்பு",
+  "Paste JSON": "JSON உரையை ஒட்டவும்",
+  "Validate JSON": "JSON சரிபார்",
+  Easy: "எளிது",
+  "Medium difficulty": "நடுத்தரம்",
+  Hard: "கடினம்",
+  Mixed: "கலவை",
+  mcq: "பலவுள் தெரிவு",
+  true_false: "சரி அல்லது தவறு",
+  mixed: "கலவை",
+  count: "வினாக்களின் எண்ணிக்கை",
+  difficulty: "கடின நிலை",
+  source: "பாடநூல் உரை (விருப்பத்தேர்வு)",
+  objectives: "கற்றல் நோக்கங்கள் (விருப்பத்தேர்வு)",
+  "AI workflow":
+    "① வழிமுறையை உருவாக்கவும்  ② ChatGPT அல்லது Gemini-இல் ஒட்டவும்  ③ கிடைத்த JSON-ஐ இறக்குமதி செய்யவும்.",
+  "Generate prompt": "AI வழிமுறையை உருவாக்கு",
+  Prompt: "AI வழிமுறை",
+  "Copy prompt": "வழிமுறையை நகலெடு",
+  Copied: "நகலெடுக்கப்பட்டது",
+  "Copy manually":
+    "உரை தேர்ந்தெடுக்கப்பட்டது. உங்கள் சாதனத்தின் நகலெடுக்கும் வசதியைப் பயன்படுத்தவும்.",
+  Open: "திற",
+  "Paste AI response": "AI பதிலை ஒட்டு",
+  "External note":
+    "ChatGPT அல்லது Gemini பயன்படுத்த இணையம் தேவை. அவற்றின் கணக்கு விதிகள், பயன்பாட்டு வரம்புகள் மற்றும் தனியுரிமை விதிகள் பொருந்தும். பாடநூல் PDF-ஐ அங்கே இணைக்கலாம். இங்கிருந்து தரவு தானாக அனுப்பப்படாது.",
+  "Whole class": "முழு வகுப்பு",
+  "Team competition": "அணிப் போட்டி",
+  "Play mode": "நடத்தும் முறை",
+  "Team count": "அணிகளின் எண்ணிக்கை",
+  Team: "அணி",
+  Turns: "சுற்றுகள்",
+  "Available marks": "கிடைக்கக்கூடிய மதிப்பெண்கள்",
+  "Planned turns": "அணிவாரிச் சுற்றுகள்",
+  "Unequal warning":
+    "அணிகளின் சுற்றுகள் அல்லது பெறக்கூடிய மதிப்பெண்கள் சமமாக இல்லை. சமமான வாய்ப்புக்காக வினா எண்ணிக்கையையும் மதிப்பெண்களையும் மாற்றலாம்.",
+  "Few questions": "அணிகளை விட வினாக்கள் குறைவு. சில அணிகளுக்குச் சுற்று கிடைக்காது.",
+  "Start quiz": "வினாடி வினாவைத் தொடங்கு",
+  sec: "வி.",
+  Pause: "இடைநிறுத்து",
+  Resume: "தொடர்",
+  "Fullscreen unavailable": "இந்தச் சூழலில் முழுத்திரை வசதி கிடைக்கவில்லை.",
+  "End confirm":
+    "அமர்வை முடித்து முடிவுகளைச் சேமிக்கவா? பதிலளிக்காத வினாக்கள் தவிர்க்கப்பட்டவையாகப் பதிவாகும்.",
+  "Leave game?":
+    "அமர்வைச் சேமிக்காமல் வெளியேறவா? முடிவுகளைச் சேமிக்க ‘அமர்வை முடி’ என்பதைத் தேர்வுசெய்க.",
+  "Export session now": "அமர்வு கோப்பை இப்போதே பதிவிறக்கவும்.",
+  "Session reminder": "அமர்வு சேமிக்கப்பட்டது. முடிவுகள் அல்லது முழுக் காப்பைப் பதிவிறக்கலாம்.",
+  Previous: "முந்தைய வினா",
+  Next: "அடுத்த வினா",
+  Skip: "தவிர்",
+  "Undo last action": "கடைசிப் பதிவை மீளமை",
+  Explanation: "விளக்கம்",
+  Fullscreen: "முழுத்திரை",
+  "Exit fullscreen": "முழுத்திரையிலிருந்து வெளியேறு",
+  "Current turn": "இப்போதைய சுற்று",
+  Recorded: "பதிவான விடை",
+  Skipped: "தவிர்த்தவை",
+  "Correct answer": "சரியான விடை",
+  "Restart timer": "நேரத்தை மீண்டும் தொடங்கு",
+  "Reveal answer": "விடையைக் காட்டு",
+  "End quiz": "அமர்வை முடி",
+  Leaderboard: "அணிகளின் தரவரிசை",
+  Score: "மதிப்பெண்",
+  Adjustment: "மதிப்பெண் மாற்றம்",
+  "Apply adjustment": "மாற்றத்தைப் பதிவு செய்",
+  "Total marks": "மொத்த மதிப்பெண்கள்",
+  "History help":
+    "முன்பு நடத்திய அமர்வுகளின் முடிவுகளைப் பார்க்கலாம் அல்லது சேமித்த அமர்வு JSON கோப்பைத் திறக்கலாம்.",
+  "Import session": "அமர்வுக் கோப்பைத் திற",
+  "View report": "அறிக்கையைப் பார்",
+  "Delete report?": "இந்த அமர்வின் அறிக்கையை நீக்கவா?",
+  "No reports": "இதுவரை அமர்வு அறிக்கைகள் இல்லை. ஒரு வினாடி வினாவை நடத்தி அமர்வை முடிக்கவும்.",
+  "Session complete": "அமர்வு நிறைவடைந்தது",
+  "Tied winners": "சம மதிப்பெண் பெற்ற வெற்றியாளர்கள்",
+  Winner: "வெற்றி பெற்ற அணி",
+  Attempted: "பதிலளித்தவை",
+  Correct: "சரி",
+  Incorrect: "தவறு",
+  "Team scores": "அணிகளின் மதிப்பெண்கள்",
+  Responses: "பதில்கள்",
+  "Print / Save as PDF": "அச்சிடு / PDF ஆகச் சேமி",
+  "Download CSV": "CSV பதிவிறக்கு",
+  "Download session": "அமர்வு JSON பதிவிறக்கு",
+  "Play again": "மீண்டும் நடத்து",
+  teams: "ஒவ்வோர் அணிக்கும் தனித்துவமான பெயர் தேவை",
+  adjustment: "மதிப்பெண் மாற்றம் (பூஜ்ஜியமற்ற முழு எண்)",
+  options: "விடை விருப்பங்கள்",
+  session: "அமர்வுக் கோப்பு",
+  backup: "காப்புக் கோப்பு",
+  settings: "அமைப்புகள்",
+  result: "அமர்வு முடிவு",
+  "subject / topic": "பாடம் மற்றும் பாடப்பகுதி",
+};
+const EN = {
+  "draft pending": "Your draft could not be saved. Download your quiz JSON from the editor.",
+  Tagline: "Create • Teach • Play • Assess",
+  "Demo note": "Demonstration quizzes · textbook alignment unverified",
+  Workflow:
+    "Try a sample with your class. Then create your own questions, save the quiz and start a classroom session.",
+  "Delete quiz?": "Delete this quiz? Its completed sessions are stored separately.",
+  "No quizzes": "No matching saved quizzes. Create a quiz or try a sample below.",
+  "Device notice": "Your quizzes are saved on this device. Download a backup to keep them safe.",
+  "Delete draft?": "Delete this draft?",
+  "Help build":
+    "Open Create Quiz. Enter the class, subject, topic, questions and answers, then review the preview.",
+  "Help AI":
+    "Copy your prompt into ChatGPT or Gemini. Attach a textbook PDF there if needed. Import the returned JSON here and review every answer.",
+  "Help play":
+    "Choose whole class or team competition. Record spoken answers on the teacher’s screen. Space pauses the clock, arrows change questions, R reveals the answer and F toggles fullscreen.",
+  "Help export":
+    "Download results as CSV or session JSON. Print the paper, answer key or report, or choose Save as PDF in the print dialog.",
+  "Help offline":
+    "Download a backup and the offline edition. Open the edition on another device and restore the backup.",
+  Privacy:
+    "Quiz Master stores quizzes and reports on your device. We do not upload them to a server.",
+  "Optional profile":
+    "Teacher, school and district are optional local preferences. Leave them blank or remove them at any time.",
+  teacherName: "Teacher name (optional)",
+  schoolName: "School name (optional)",
+  district: "District",
+  lang: "Interface language",
+  medium: "Medium",
+  marks: "Marks",
+  timeLimit: "Time limit (seconds)",
+  sound: "Sound",
+  "Clear confirm":
+    "Download a backup first. Clear all quizzes, drafts, reports and preferences on this device?",
+  "Choose backup": "Choose a backup file to see its contents.",
+  "Replace confirm": "Replace all local records and preferences with the contents of this backup?",
+  "Backup contents": "Keep quizzes, drafts, session reports and preferences together in one file.",
+  "Backup requested": "Backup download requested. Keep the file in a safe location.",
+  "Merge detail":
+    "Merge adds new records, skips identical copies and keeps your current preferences. Conflicting versions stop the entire merge.",
+  Conflict:
+    "A different version exists. Your existing records are safe. Export your copy and compare the versions.",
+  Quota: "Device storage is full. Download your JSON now.",
+  "Invalid JSON": "Invalid JSON. Check that you copied the entire object.",
+  "Check data": "Check this field or file",
+  "Memory warning":
+    "Temporary memory only. Download a backup before closing or reloading this page.",
+  "Preference warning": "Preferences are temporary in this browser.",
+  "Draft note":
+    "Changes are saved as a draft. Preview and review the quiz to add it to your library.",
+  title: "Quiz title",
+  class: "Class",
+  subject: "Subject",
+  topic: "Lesson or topic",
+  type: "Question type",
+  question: "Question text",
+  correctAnswer: "Correct answer",
+  explanation: "Explanation (optional)",
+  "Delete question?": "Delete this question?",
+  "Saved backup reminder": "Quiz saved to your library. Download a backup to keep it safe.",
+  "Review source": "Check each question and correct answer against your teaching material.",
+  Reviewed: "I have reviewed the questions and answers.",
+  "Review import": "Validate the file, then review or edit questions before saving.",
+  "Import help": "Choose a JSON file or paste the complete response from your AI assistant.",
+  "Medium difficulty": "Medium",
+  mcq: "Multiple choice",
+  true_false: "True or false",
+  mixed: "Mixed",
+  count: "Number of questions",
+  difficulty: "Difficulty",
+  source: "Textbook content (optional)",
+  objectives: "Learning objectives (optional)",
+  "AI workflow":
+    "① Generate a prompt   ② Paste it into ChatGPT or Gemini   ③ Import the returned JSON",
+  "Copy manually": "Text selected. Use your device’s Copy command.",
+  "External note":
+    "External AI needs internet and may require an account or impose limits. Its privacy policy applies. Attach a textbook PDF there if needed. Nothing is sent automatically.",
+  "Unequal warning":
+    "Teams have unequal turns or available marks. Use equal marks and a question count divisible by the team count for a fair match.",
+  "Few questions": "There are fewer questions than teams. Some teams will have no turn.",
+  "Fullscreen unavailable": "Fullscreen is unavailable in this browser context.",
+  "End confirm": "Finish and save this session? Unanswered questions will count as skipped.",
+  "Leave game?": "Leave this unfinished session? Choose End quiz to save a report.",
+  "Export session now": "Download the session JSON now.",
+  "Session reminder": "Session saved. Download the results or a complete backup.",
+  "History help": "Open a completed session or import a downloaded session JSON.",
+  "Delete report?": "Delete this session report?",
+  "No reports": "No reports yet. Play a quiz and finish the session to see its report.",
+  teams: "Each team needs a unique, nonempty name",
+  adjustment: "Score adjustment (nonzero integer)",
+  options: "Answer options",
+  session: "Session file",
+  backup: "Backup file",
+  settings: "Preferences",
+  result: "Session result",
+  "subject / topic": "Subject and topic",
+};
+
+"use strict";
+let draftTimer,
+  draftQueue = Promise.resolve();
+const timestampAfter = (old) =>
+  new Date(Math.max(Date.now(), Date.parse(old || "1970-01-01") + 1)).toISOString();
+function blankQuestion() {
+  return {
+    id: Model.id(),
+    type: "mcq",
+    question: "",
+    options: ["", "", "", ""],
+    correctAnswer: -1,
+    explanation: "",
+    marks: settings.marks,
+    timeLimit: settings.timeLimit,
+  };
+}
+function freshEditor(q, existing = false) {
+  const now = Model.date(),
+    copy = q
+      ? Model.clone(q)
+      : {
+          schemaVersion: "1.0",
+          title: "",
+          subject: "",
+          topic: "",
+          class: 7,
+          medium: settings.medium,
+          teacherName: settings.teacherName,
+          schoolName: settings.schoolName,
+          sourceStatus: "unverified",
+          questions: [blankQuestion()],
+        };
+  if (!existing) {
+    copy.id = Model.id();
+    copy.createdAt = now;
+    copy.updatedAt = now;
+  }
+  delete copy.baseRevision;
+  return {
+    q: copy,
+    i: 0,
+    rev: existing ? q.updatedAt : null,
+    draftRev: null,
+    dirty: false,
+    change: 0,
+    defaults: { marks: settings.marks, timeLimit: settings.timeLimit },
+  };
+}
+async function keepDraft() {
+  await flushDraft();
+  if (edit?.dirty) throw Error("draft pending");
+}
+async function newEdit(q, existing = false) {
+  await keepDraft();
+  edit = freshEditor(q, existing);
+  if (existing) {
+    const draft = (await Store.all("drafts")).find((d) => d.id === q.id);
+    if (draft) {
+      resumeEdit(draft);
+      return;
+    }
+  }
+  reviewRequired = false;
+  go("Create Quiz");
+}
+async function resumeEdit(d) {
+  await keepDraft();
+  edit = { ...freshEditor(d, true), rev: d.baseRevision ?? null, draftRev: d.updatedAt };
+  delete edit.q.baseRevision;
+  reviewRequired = false;
+  go("Create Quiz");
+}
+function dirty() {
+  edit.dirty = true;
+  edit.change++;
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => flushDraft(), 350);
+}
+function flushDraft() {
+  clearTimeout(draftTimer);
+  const target = edit;
+  if (!target) return draftQueue;
+  const save = async () => {
+    if (!target.dirty) return;
+    const version = target.change,
+      copy = Model.clone(target.q);
+    copy.updatedAt = timestampAfter(target.draftRev);
+    copy.baseRevision = target.rev;
+    Model.saved(copy, true);
+    await Store.put("drafts", copy, target.draftRev);
+    target.draftRev = copy.updatedAt;
+    if (target.change === version) target.dirty = false;
+  };
+  draftQueue = draftQueue.then(save).catch((e) => {
+    notify(errorText(e), true);
+  });
+  return draftQueue;
+}
+function bind(n, fn) {
+  n.addEventListener("input", () => {
+    fn(n.type === "number" ? Number(n.value) : n.value);
+    dirty();
+  });
+  return n;
+}
+async function builder() {
+  if (!edit) {
+    const ds = (await Store.all("drafts")).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    if (ds.length) {
+      const d = ds[0];
+      edit = { ...freshEditor(d, true), rev: d.baseRevision ?? null, draftRev: d.updatedAt };
+      delete edit.q.baseRevision;
+    } else edit = freshEditor();
+  }
+  const ed = edit,
+    q = ed.q,
+    p = q.questions[ed.i];
+  const meta = (k, n) =>
+    field(
+      t(k),
+      bind(n, (v) => {
+        q[k] = k === "class" ? Number(v) : v;
+      }),
+    );
+  function fresh() {
+    return { ...blankQuestion(), ...ed.defaults };
+  }
+  const qInput = (k, n) =>
+    field(
+      t(k),
+      bind(n, (v) => (p[k] = v)),
+    );
+  const types = select(
+    [
+      ["mcq", t("Multiple choice")],
+      ["true_false", t("True or false")],
+    ],
+    p.type,
+  );
+  types.onchange = () => {
+    p.type = types.value;
+    p.options = p.type === "mcq" ? ["", "", "", ""] : ["True", "False"];
+    p.correctAnswer = -1;
+    dirty();
+    render();
+  };
+  const jump = select(
+    q.questions.map((_, i) => [i, t("Question") + " " + (i + 1)]),
+    ed.i,
+  );
+  jump.onchange = () => {
+    ed.i = +jump.value;
+    render();
+  };
+  const move = (n) => {
+    const i = ed.i;
+    [q.questions[i], q.questions[i + n]] = [q.questions[i + n], q.questions[i]];
+    ed.i += n;
+    dirty();
+    render();
+  };
+  const up = button(t("Move up"), () => move(-1)),
+    down = button(t("Move down"), () => move(1));
+  up.disabled = ed.i === 0;
+  down.disabled = ed.i === q.questions.length - 1;
+  function see() {
+    Model.quiz(q);
+    review = q;
+    reviewRequired = true;
+    go("Review");
+  }
+  const scoreField = (key, max) =>
+    field(
+      t(key),
+      bind(input(ed.defaults[key], "number", { min: 1, max }), (v) => {
+        ed.defaults[key] = v;
+      }),
+    );
+  return div(
+    "",
+    heading(t("Create Quiz"), t("Draft note")),
+    row(
+      button(t("New blank quiz"), () => newEdit()),
+      button(t("Import Quiz"), () => go("Import Quiz")),
+      button(t("AI Prompt"), () => go("AI Prompt")),
+    ),
+    div(
+      "panel",
+      title2(t("Quiz details")),
+      grid(
+        meta("title", input(q.title)),
+        meta("class", select(classes(), q.class)),
+        meta("subject", input(q.subject)),
+        meta("topic", input(q.topic)),
+        meta("medium", select(media(), q.medium)),
+        meta("teacherName", input(q.teacherName)),
+        meta("schoolName", input(q.schoolName)),
+      ),
+    ),
+    div(
+      "panel",
+      el(
+        "details",
+        {},
+        el("summary", {}, t("New question defaults")),
+        grid(scoreField("marks", 10000), scoreField("timeLimit", 3600)),
+      ),
+      div(
+        "section-head",
+        title2(t("Questions") + " · " + q.questions.length),
+        field(t("Jump to"), jump),
+      ),
+      grid(field(t("type"), types), qInput("question", area(p.question, { rows: 2 }))),
+      p.type === "mcq" && div("",
+        grid(p.options.map((value, index) => {
+          const label = t("Option") + " " + optionLabel(index);
+          const remove = button(t("Remove option") + " " + optionLabel(index), () => {
+            if (p.options.length <= 2 || (p.options[index] && !confirm(t("Remove option") + " " + optionLabel(index) + "?"))) return;
+            p.options.splice(index, 1);
+            if (p.correctAnswer === index) p.correctAnswer = -1;
+            else if (p.correctAnswer > index) p.correctAnswer--;
+            dirty();
+            render();
+          }, "link danger");
+          remove.disabled = p.options.length <= 2;
+          return div("", field(label, bind(input(value), text => (p.options[index] = text))), remove);
+        })),
+        button(t("Add option"), () => {
+          p.options.push("");
+          dirty();
+          render();
+        }, "", "plus")
+      ),
+      grid(
+        field(
+          t("correctAnswer"),
+          bind(
+            select(
+              [
+                [-1, t("Choose answer")],
+                ...optionsText(q, p).map((s, i) => [
+                  i,
+                  p.type === "mcq" ? optionLabel(i) : s,
+                ]),
+              ],
+              p.correctAnswer,
+            ),
+            (v) => (p.correctAnswer = +v),
+          ),
+        ),
+        qInput("marks", input(p.marks, "number", { min: 1, max: 10000 })),
+        qInput("timeLimit", input(p.timeLimit, "number", { min: 1, max: 3600 })),
+        qInput("explanation", area(p.explanation || "", { rows: 2 })),
+      ),
+      row(
+        button(
+          t("Add question"),
+          () => {
+            q.questions.push(fresh());
+            ed.i = q.questions.length - 1;
+            dirty();
+            render();
+          },
+          "",
+          "plus",
+        ),
+        button(t("Duplicate question"), () => {
+          q.questions.splice(ed.i + 1, 0, { ...Model.clone(p), id: Model.id() });
+          ed.i++;
+          dirty();
+          render();
+        }),
+        up,
+        down,
+        button(
+          t("Delete question"),
+          () => {
+            if (confirm(t("Delete question?"))) {
+              q.questions.splice(ed.i, 1);
+              if (!q.questions.length) q.questions.push(fresh());
+              ed.i = Math.min(ed.i, q.questions.length - 1);
+              dirty();
+              render();
+            }
+          },
+          "danger",
+        ),
+      ),
+    ),
+    row(
+      button(t("Preview quiz"), see, "primary", "check"),
+      button(t("Download JSON"), () => exportQuiz(q)),
+    ),
+  );
+}
+async function saveReviewed() {
+  await flushDraft();
+  const q = Model.clone(review);
+  Model.quiz(q);
+  const target = edit;
+  q.updatedAt = timestampAfter(target.rev);
+  await Store.publishQuiz(q, target.rev, target.draftRev);
+  target.rev = q.updatedAt;
+  target.q.updatedAt = q.updatedAt;
+  target.draftRev = null;
+  target.dirty = false;
+  review = target.q;
+  persistRequest();
+  notify(t("Saved backup reminder"));
+  render();
+}
+function preview() {
+  const q = review;
+  if (!q) return heading(t("No quizzes"));
+  const approved = input("", "checkbox", { checked: !reviewRequired });
+  const controls = [
+    button(t("Save to library"), saveReviewed, "primary", "book"),
+    button(t("Play now"), () => startSetup(q), "", "play"),
+    button(t("Download JSON"), () => exportQuiz(q)),
+    button(t("Question paper"), () => printQuiz(q, false)),
+    button(t("Answer key"), () => printQuiz(q, true)),
+  ];
+  const enable = () => {
+    reviewRequired = !approved.checked;
+    controls.forEach((n) => (n.disabled = reviewRequired));
+  };
+  approved.onchange = enable;
+  enable();
+  return div(
+    "",
+    heading(q.title, decorate(q).meta),
+    notice(t("Review source")),
+    el("label", { class: "checkrow" }, approved, t("Reviewed")),
+    row(
+      controls,
+      button(t("Edit"), () => go("Create Quiz")),
+      button(t("Home"), () => go("Home")),
+    ),
+    q.questions.map((p, i) =>
+      div(
+        "panel",
+        el("h3", {}, i + 1 + ". " + p.question),
+        el(
+          "ol",
+          { type: "A" },
+          optionsText(q, p).map((s, j) => el("li", {}, s, j === p.correctAnswer ? " ✓" : "")),
+        ),
+        p.explanation && el("p", {}, p.explanation),
+      ),
+    ),
+  );
+}
+function importPage() {
+  const box = area(importText, {
+      rows: 10,
+      spellcheck: "false",
+      placeholder: '{"schemaVersion":"1.0", …}',
+    }),
+    summary = div("note", t("Review import"));
+  let parsed = null;
+  const accept = button(
+    t("Import Quiz"),
+    async () => {
+      if (!parsed) return;
+      await keepDraft();
+      edit = freshEditor(parsed);
+      review = edit.q;
+      reviewRequired = true;
+      importText = "";
+      go("Review");
+    },
+    "primary",
+    "upload",
+  );
+  accept.disabled = true;
+  function validate() {
+    parsed = null;
+    accept.disabled = true;
+    try {
+      parsed = Model.parseQuizText(box.value);
+    } catch (error) {
+      summary.textContent = errorText(error);
+      throw error;
+    }
+    const q = parsed;
+    document.querySelector("#notices").textContent = "";
+    summary.textContent = q.title + " · " + q.questions.length + " " + t("questions");
+    accept.disabled = false;
+  }
+  box.oninput = () => {
+    importText = box.value;
+    parsed = null;
+    accept.disabled = true;
+    summary.textContent = t("Review import");
+  };
+  return div(
+    "",
+    heading(t("Import Quiz"), t("Import help")),
+    div(
+      "panel",
+      field(
+        t("Quiz file"),
+        fileInput(
+          (s) => {
+            box.value = importText = s;
+            validate();
+          },
+          () => {
+            parsed = null;
+            accept.disabled = true;
+            summary.textContent = t("Review import");
+          },
+        ),
+      ),
+      field(t("Paste JSON"), box),
+      row(button(t("Validate JSON"), validate), accept),
+      summary,
+    ),
+  );
+}
+const bookBackRules = {
+  "Multiple choice": "Copy the printed question and all its printed choices in their original order.",
+  "Fill in the blanks": "Keep the printed sentence and its blank. Use the exercise’s word bank for answer choices.",
+  "Matching": "Make one MCQ per left-column entry. Use the choices from the same right-hand column, including exactly one correct match.",
+  "One-word answers": "Keep the printed question. Use the source-supported one-word answer and other distinct choices available in the same exercise."
+};
+function bookBackPrompt(v, types) {
+  if (!types.length) throw Error("Select at least one exercise type");
+  const schema = {
+    schemaVersion: "1.0", title: v.topic, class: Number(v.class), subject: v.subject,
+    topic: v.topic, medium: v.medium, teacherName: "", schoolName: "", sourceStatus: "unverified",
+    questions: [{ id: "q1", type: "mcq", question: "<printed question>",
+      options: ["<A>", "<B>"], correctAnswer: 0, explanation: "", marks: 10, timeLimit: 20 }]
+  };
+  return [
+    "Extract ONLY end-of-lesson (Book Back) exercises from the provided pages or text. " +
+      "Class " + v.class + ", subject: " + v.subject + ", lesson: " + v.topic +
+      ", quiz language: " + (v.medium === "ta" ? "Tamil." : "English."),
+    "Include all available items from ONLY these exercise types, in printed order. Preserve the textbook wording. " +
+      "Do not invent questions or fill a target count. Ignore worked examples, in-text activities and other sections.",
+    ...types.map(name => name + ": " + bookBackRules[name]),
+    "Keep the original number and order of printed choices, including two-choice items. Each MCQ must have at least two options and one correct answer. " +
+      "Never add choices just to reach a fixed count. If fewer than two source choices are available, ask the teacher how to proceed. " +
+      "If a page is missing, illegible, or an answer is uncertain, request the relevant exercise page, answer key or lesson excerpt. Never guess. " +
+      "If no selected exercises are present, ask for the appropriate pages.",
+    v.source.trim() ? "Book Back text:\n" + v.source.trim() : "Use the exercise pages I attach in this chat. If none are attached, ask me to upload them first.",
+    "When ready, return one complete Quiz Master JSON object in a single json code block. Use this schema, replace all placeholders, " +
+      "assign unique IDs and set correctAnswer to the actual zero-based index (0 through options.length minus 1). Keep sourceStatus unverified for teacher review. " +
+      "If file creation is available, the same JSON may also be supplied as a downloadable quiz.json.",
+    JSON.stringify(schema, null, 2),
+  ].join("\n\n");
+}
+function aiPage() {
+  const bookBack = promptState.mode === "book";
+  const mode = select([["new", t("Create new questions")], ["book", t("Book Back questions only")]], bookBack ? "book" : "new");
+  mode.onchange = () => { promptState.mode = mode.value; promptState.output = ""; render(); };
+  const types = promptState.exerciseTypes ?? Object.keys(bookBackRules);
+  const fields = {
+    class: select(classes(), promptState.class || 7),
+    subject: input(promptState.subject),
+    topic: input(promptState.topic),
+    medium: select(media(), promptState.medium || settings.medium),
+    count: select(
+      [5, 10, 15, 20, 25, 50].map((v) => [v, v]),
+      promptState.count || 10,
+    ),
+    difficulty: select(
+      ["Easy", "Medium difficulty", "Hard", "Mixed"].map((k) => [k, t(k)]),
+      promptState.difficulty || "Mixed",
+    ),
+    type: select(
+      ["mcq", "true_false", "mixed"].map((k) => [k, t(k)]),
+      promptState.type || "mixed",
+    ),
+    source: area((bookBack ? promptState.bookSource : promptState.source) || ""),
+    objectives: area(promptState.objectives || ""),
+  };
+  const out = area(promptState.output || "", { rows: 9, readonly: true });
+  function clearOutput() { out.value = promptState.output = ""; }
+  for (const [k, n] of Object.entries(fields)) n.oninput = () => {
+    promptState[k === "source" && bookBack ? "bookSource" : k] = n.value;
+    clearOutput();
+  };
+  const choices = Object.keys(bookBackRules).map(name => {
+    const box = input(name, "checkbox", { checked: types.includes(name) });
+    box.onchange = () => {
+      promptState.exerciseTypes = choices.filter(c => c.box.checked).map(c => c.name);
+      clearOutput();
+    };
+    return { name, box };
+  });
+  function generate() {
+    const v = Object.fromEntries(Object.entries(fields).map(([k, n]) => [k, n.value]));
+    if (!v.subject.trim() || !v.topic.trim()) throw Error("subject / topic");
+    if (bookBack) {
+      out.value = promptState.output = bookBackPrompt(v, choices.filter(c => c.box.checked).map(c => c.name));
+      return;
+    }
+    const sample = Model.clone(SAMPLES[1]);
+    Object.assign(sample, {
+      class: +v.class,
+      title: v.topic,
+      topic: v.topic,
+      subject: v.subject,
+      medium: v.medium,
+      questions: [sample.questions[0], sample.questions[9]],
+    });
+    out.value = [
+      "Write " +
+        v.count +
+        " original classroom questions for Class " +
+        v.class +
+        " in " +
+        (v.medium === "ta" ? "Tamil" : "English") +
+        ". Subject: " +
+        v.subject +
+        ". Topic: " +
+        v.topic +
+        ". Difficulty: " +
+        v.difficulty +
+        ". Types: " +
+        v.type +
+        ".",
+      'Return only a JSON object matching the following example structure. Replace all example content. Use unique question IDs, two or more options for mcq (counts can vary by question), and exactly ["True","False"] for true_false. correctAnswer is a zero-based integer less than the number of options. marks must be integer 1–10000, timeLimit 1–3600 seconds. Provide a short explanation. Keep sourceStatus unverified for teacher review.',
+      v.source.trim()
+        ? "Use ONLY this textbook material; if insufficient, explain the shortfall instead of inventing questions.\n" +
+          v.source
+        : "If I attach a textbook PDF use only that text. Otherwise textbook alignment is unverified.",
+      "Learning objectives: " + (v.objectives || "General understanding"),
+      JSON.stringify(sample, null, 2),
+    ].join("\n\n");
+    promptState.output = out.value;
+  }
+  return div(
+    "",
+    heading(t("AI Prompt"), t("AI workflow")),
+    div(
+      "panel",
+      field(t("Question source"), mode),
+      grid(["class", "subject", "topic", "medium"].map(k => field(t(k), fields[k]))),
+      bookBack && el("fieldset", {}, el("legend", {}, t("Exercise types")),
+        choices.map(({ name, box }) => el("label", { class: "checkrow" }, box, t(name)))),
+      bookBack && notice(t("Paste the exercise text below, or attach the exercise pages in ChatGPT or Gemini after copying the prompt. Keep the choices provided for each question.")),
+      bookBack ? field(t("Book Back source text (optional)"), fields.source) :
+        grid(["count", "difficulty", "type", "source", "objectives"].map(k => field(t(k), fields[k]))),
+      button(t("Generate prompt"), generate, "primary", "spark"),
+    ),
+    div(
+      "panel",
+      field(t("Prompt"), out),
+      row(
+        button(t("Copy prompt"), async () => {
+          if (!out.value) throw Error("Prompt");
+          try {
+            await navigator.clipboard.writeText(out.value);
+            notify(t("Copied"));
+          } catch {
+            out.focus();
+            out.select();
+            notify(t("Copy manually"));
+          }
+        }),
+        ...["ChatGPT", "Gemini"].map((s, i) =>
+          el(
+            "a",
+            {
+              class: "btn",
+              href: i ? "https://gemini.google.com/" : "https://chatgpt.com/",
+              target: "_blank",
+              rel: "noopener noreferrer",
+            },
+            t("Open") + " " + s,
+          ),
+        ),
+        button(t("Paste AI response"), () => go("Import Quiz")),
+      ),
+      notice(t("External note")),
+    ),
+  );
+}
+
+"use strict";
+function table(headers, rows) {
+  return div(
+    "table-wrap",
+    el(
+      "table",
+      {},
+      el(
+        "thead",
+        {},
+        el(
+          "tr",
+          {},
+          headers.map((x) => el("th", { scope: "col" }, x)),
+        ),
+      ),
+      el(
+        "tbody",
+        {},
+        rows.map((r) =>
+          el(
+            "tr",
+            {},
+            r.map((x) => el("td", {}, String(x))),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+function printDoc(title, parts) {
+  const frame = document.getElementById("print"),
+    old = document.title;
+  frame.replaceChildren(div("print-brand", "AI வகுப்பறை  /  QUIZ MASTER"), ...parts);
+  document.title = "AI_Vagupparai_" + safeName(title);
+  const restore = () => {
+    document.title = old;
+  };
+  window.addEventListener("afterprint", restore, { once: true });
+  window.print();
+}
+function paperContent(q, key) {
+  return [
+    el("h1", {}, q.title),
+    el("h2", {}, t(key ? "Answer key" : "Question paper")),
+    el(
+      "p",
+      {},
+      [q.schoolName, q.teacherName, decorate(q).meta, q.topic].filter(Boolean).join(" · "),
+    ),
+    el("p", {}, t("Total marks") + " · " + q.questions.reduce((a, p) => a + p.marks, 0)),
+    ...q.questions.map((p, i) =>
+      div(
+        "print-question",
+        el("h3", {}, i + 1 + ". " + p.question + " (" + p.marks + ")"),
+        key
+          ? el(
+              "p",
+              {},
+              optionLabel(p.correctAnswer) + ". " + optionsText(q, p)[p.correctAnswer],
+            )
+          : el(
+              "ol",
+              { type: "A" },
+              optionsText(q, p).map((v) => el("li", {}, v)),
+            ),
+        key && p.explanation && el("p", {}, p.explanation),
+      ),
+    ),
+  ];
+}
+function printQuiz(q, key) {
+  printDoc(
+    "Class" + q.class + "_" + (key ? "Answer_Key" : "Question_Paper") + "_" + q.title,
+    paperContent(q, key),
+  );
+}
+async function results() {
+  const sessions = (await Store.all("sessions")).sort((a, b) => b.date.localeCompare(a.date));
+  return div(
+    "",
+    heading(t("Results"), t("History help")),
+    div(
+      "panel",
+      field(
+        t("Import session"),
+        fileInput(async (raw) => {
+          const s = Model.session(Model.parse(raw));
+          const existing = (await Store.all("sessions")).find((v) => v.id === s.id);
+          if (existing && JSON.stringify(existing) !== JSON.stringify(s)) throw Error("conflict");
+          if (!existing) await Store.put("sessions", s);
+          report = s;
+          go("Report");
+        }),
+      ),
+    ),
+    sessions.length
+      ? div(
+          "cards",
+          sessions.map((s) =>
+            div(
+              "panel",
+              el("h3", {}, s.quiz.title),
+              el("p", {}, formatDate(s.date) + " · " + s.teams.join(", ")),
+              row(
+                button(
+                  t("View report"),
+                  () => {
+                    report = s;
+                    go("Report");
+                  },
+                  "primary",
+                ),
+                button(
+                  t("Delete"),
+                  async () => {
+                    if (confirm(t("Delete report?"))) {
+                      await Store.remove("sessions", s.id);
+                      render();
+                    }
+                  },
+                  "danger",
+                ),
+              ),
+            ),
+          ),
+        )
+      : notice(t("No reports")),
+  );
+}
+function reportParts(s) {
+  const r = s.result,
+    q = s.quiz,
+    teams = r.teams,
+    correct = teams.reduce((a, x) => a + x.correct, 0),
+    incorrect = teams.reduce((a, x) => a + x.incorrect, 0);
+  const top = Math.max(1, ...teams.map((x) => Math.max(x.score, x.max)));
+  return [
+    heading(
+      q.title,
+      [formatDate(s.date), t("Class") + " " + q.class, q.subject, q.teacherName, q.schoolName]
+        .filter(Boolean)
+        .join(" · "),
+    ),
+    div(
+      "winner",
+      el(
+        "small",
+        {},
+        t(
+          teams.length === 1
+            ? "Session complete"
+            : r.winners.length > 1
+              ? "Tied winners"
+              : "Winner",
+        ),
+      ),
+      el("h2", {}, r.winners.join(" · ")),
+    ),
+    div(
+      "stats report-stats",
+      [
+        [q.questions.length, "Questions"],
+        [correct + incorrect, "Attempted"],
+        [correct, "Correct"],
+        [incorrect, "Incorrect"],
+        [q.questions.length - correct - incorrect, "Skipped"],
+      ].map(([v, k]) => div("stat", div("", el("strong", {}, v), el("span", {}, t(k))))),
+    ),
+    div(
+      "panel",
+      title2(t("Team scores")),
+      table(
+        ["Team", "Score", "Available marks", "Correct", "Incorrect", "Skipped"].map(t),
+        teams.map((x) => [x.name, x.score, x.max, x.correct, x.incorrect, x.skipped]),
+      ),
+      teams.map((x) =>
+        div(
+          "score-row",
+          el("span", {}, x.name),
+          el("progress", { max: top, value: Math.max(0, x.score) }),
+          el("b", {}, x.score),
+        ),
+      ),
+    ),
+    div(
+      "panel",
+      title2(t("Responses")),
+      table(
+        ["Question", "Team", "Recorded", "Correct answer"].map(t),
+        q.questions.map((p, i) => {
+          const e = s.log.find((e) => e.index === i && e.kind === "answer"),
+            options = optionsText(q, p);
+          return [
+            i + 1 + ". " + p.question,
+            s.teams[i % s.teams.length],
+            e?.answer != null ? options[e.answer] : t("Skipped"),
+            options[p.correctAnswer],
+          ];
+        }),
+      ),
+    ),
+  ];
+}
+function reportPage() {
+  const s = report;
+  if (!s) return notice(t("No reports"));
+  return div(
+    "",
+    ...reportParts(s),
+    row(
+      button(t("Print / Save as PDF"), () => printDoc("Result_" + s.quiz.title, reportParts(s))),
+      button(t("Download CSV"), () => {
+        const rows = [
+          ["Quiz", "Date", "Team", "Available marks", "Score", "Correct", "Incorrect", "Skipped"],
+          ...s.result.teams.map((x) => [
+            s.quiz.title,
+            s.date,
+            x.name,
+            x.max,
+            x.score,
+            x.correct,
+            x.incorrect,
+            x.skipped,
+          ]),
+        ];
+        download(
+          "AI_Vagupparai_" + safeName(s.quiz.title) + "_Team_Results.csv",
+          Model.csv(rows),
+          "text/csv;charset=utf-8",
+        );
+      }),
+      button(t("Download session"), () =>
+        jsonFile("Quiz_Session_" + s.date.slice(0, 10) + "_" + s.quiz.title, s),
+      ),
+      button(t("Play again"), () => startSetup(s.quiz), "primary"),
+      button(t("Home"), () => go("Home")),
+    ),
+  );
+}
+
+"use strict";
+const teamNames = ["சிங்கம்", "புலி", "மயில்", "யானை", "கழுகு", "குதிரை", "மான்", "முயல்"];
+let timerHandle,
+  audioContext,
+  navigateAt = 0;
+function tone(freq) {
+  if (!settings.sound) return;
+  try {
+    audioContext ||= new AudioContext();
+    audioContext.resume().catch(() => {});
+    const osc = audioContext.createOscillator(),
+      gain = audioContext.createGain();
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.045, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.13);
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.start();
+    osc.stop(audioContext.currentTime + 0.14);
+  } catch {}
+}
+function startSetup(q) {
+  Model.quiz(q);
+  setup = { quiz: Model.clone(q), mode: "class", count: 2, names: [...teamNames] };
+  go("Team setup");
+}
+function setupPage() {
+  const s = setup,
+    q = s.quiz,
+    mode = select(
+      [
+        ["class", t("Whole class")],
+        ["teams", t("Team competition")],
+      ],
+      s.mode,
+    ),
+    count = select(
+      [2, 3, 4, 5, 6, 7, 8].map((v) => [v, v]),
+      s.count,
+    );
+  mode.onchange = () => {
+    s.mode = mode.value;
+    render();
+  };
+  count.onchange = () => {
+    s.count = +count.value;
+    render();
+  };
+  const group = s.mode === "teams",
+    names = () => (group ? s.names.slice(0, s.count).map((n) => n.trim()) : [t("Whole class")]),
+    planBox = div("");
+  function update() {
+    const plan = Model.plan(q, names());
+    planBox.replaceChildren(
+      table(
+        [t("Team"), t("Turns"), t("Available marks")],
+        plan.map((x) => [x.name, x.turns, x.max]),
+      ),
+    );
+    if (plan.some((x) => x.turns !== plan[0].turns || x.max !== plan[0].max))
+      planBox.append(notice(t("Unequal warning")));
+    if (q.questions.length < names().length) planBox.append(notice(t("Few questions")));
+  }
+  update();
+  return div(
+    "",
+    heading(t("Team setup"), q.title + " · " + q.questions.length + " " + t("questions")),
+    div(
+      "panel",
+      grid(field(t("Play mode"), mode), group && field(t("Team count"), count)),
+      group &&
+        grid(
+          s.names.slice(0, s.count).map((name, i) => {
+            const n = input(name);
+            n.oninput = () => {
+              s.names[i] = n.value;
+              update();
+            };
+            return field(t("Team") + " " + (i + 1), n);
+          }),
+        ),
+      title2(t("Planned turns")),
+      planBox,
+      button(
+        t("Start quiz"),
+        () => {
+          const teams = names();
+          if (teams.some((n) => !n) || new Set(teams).size !== teams.length) throw Error("teams");
+          live = {
+            session: {
+              id: Model.id(),
+              kind: "session",
+              schemaVersion: "1.0",
+              date: Model.date(),
+              quiz: Model.clone(q),
+              teams,
+              log: [],
+            },
+            index: 0,
+            revealed: new Set(),
+            explained: false,
+          };
+          resetClock();
+          go("Classroom");
+        },
+        "primary",
+        "play",
+      ),
+    ),
+  );
+}
+function stopClock() {
+  clearInterval(timerHandle);
+}
+function clockValue() {
+  return live
+    ? Math.max(0, Math.ceil((live.running ? live.deadline - Date.now() : live.remaining) / 1000))
+    : 0;
+}
+function updateClock() {
+  if (!live) return;
+  const n = document.getElementById("countdown"),
+    v = clockValue();
+  if (n) n.textContent = v + " " + t("sec");
+  if (live.lastTick !== v && v > 0 && v <= 3) tone(440);
+  live.lastTick = v;
+  if (v === 0 && live.running) {
+    live.remaining = 0;
+    live.running = false;
+    stopClock();
+    const ctl = document.querySelector("#pause");
+    if (ctl) ctl.disabled = true;
+  }
+}
+function resetClock() {
+  stopClock();
+  live.remaining = live.session.quiz.questions[live.index].timeLimit * 1000;
+  live.deadline = Date.now() + live.remaining;
+  live.running = true;
+  live.lastTick = null;
+  timerHandle = setInterval(updateClock, 150);
+}
+function pauseClock() {
+  if (!live || clockValue() === 0) return;
+  if (live.running) {
+    live.remaining = Math.max(0, live.deadline - Date.now());
+    live.running = false;
+    stopClock();
+  } else {
+    live.deadline = Date.now() + live.remaining;
+    live.running = true;
+    timerHandle = setInterval(updateClock, 150);
+  }
+  render();
+}
+function stepQuestion(by) {
+  const next = live.index + by;
+  if (
+    performance.now() - navigateAt < 220 ||
+    next < 0 ||
+    next >= live.session.quiz.questions.length
+  )
+    return;
+  navigateAt = performance.now();
+  live.index = next;
+  live.explained = false;
+  resetClock();
+  render();
+}
+function answer(choice) {
+  const s = live.session,
+    i = live.index,
+    p = s.quiz.questions[i];
+  if (s.log.some((e) => e.kind === "answer" && e.index === i)) return;
+  s.log.push({
+    kind: "answer",
+    team: i % s.teams.length,
+    index: i,
+    answer: choice,
+    delta: choice === p.correctAnswer ? p.marks : 0,
+  });
+  if (choice !== null) tone(choice === p.correctAnswer ? 740 : 230);
+  render();
+}
+async function fullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    notify(t("Fullscreen unavailable"), true);
+  }
+}
+document.addEventListener("fullscreenchange", () => {
+  if (page === "Classroom") render();
+});
+async function finishGame() {
+  if (!live || live.finishing || !confirm(t("End confirm"))) return;
+  live.finishing = true;
+  try {
+    const s = Model.clone(live.session);
+    s.result = Model.summarise(s);
+    Model.session(s);
+    try {
+      await Store.put("sessions", s);
+    } catch (e) {
+      notify(errorText(e) + " · " + t("Export session now"), true);
+      report = s;
+      stopClock();
+      live = null;
+      go("Report");
+      return;
+    }
+    report = s;
+    stopClock();
+    live = null;
+    tone(880);
+    go("Report");
+    notify(t("Session reminder"));
+  } finally {
+    if (live) live.finishing = false;
+  }
+}
+function playerPage() {
+  const g = live,
+    s = g.session,
+    q = s.quiz,
+    i = g.index,
+    p = q.questions[i],
+    team = i % s.teams.length,
+    entry = s.log.find((e) => e.kind === "answer" && e.index === i),
+    revealed = g.revealed.has(i);
+  const pause = button(t(g.running ? "Pause" : "Resume"), pauseClock);
+  pause.id = "pause";
+  pause.disabled = clockValue() === 0;
+  const prev = button(t("Previous"), () => stepQuestion(-1)),
+    next = button(t("Next"), () => stepQuestion(1), "primary", "arrow");
+  prev.disabled = i === 0;
+  next.disabled = i === q.questions.length - 1;
+  const skip = button(t("Skip"), () => answer(null));
+  skip.disabled = !!entry;
+  const undo = button(t("Undo last action"), () => {
+    const last = s.log.pop();
+    if (last?.kind === "answer") g.revealed.delete(last.index);
+    render();
+  });
+  undo.disabled = !s.log.length;
+  const adjustTeam = select(
+      s.teams.map((n, k) => [k, n]),
+      team,
+    ),
+    delta = input(1, "number", { min: -10000, max: 10000 });
+  const expl = button(t("Explanation"), () => {
+    g.explained = !g.explained;
+    render();
+  });
+  expl.disabled = !revealed || !p.explanation;
+  const result = Model.summarise(s);
+  return div(
+    "classroom",
+    div(
+      "section-head",
+      el("h2", {}, q.title),
+      button(
+        t(document.fullscreenElement ? "Exit fullscreen" : "Fullscreen"),
+        fullscreen,
+        "",
+        "monitor",
+      ),
+    ),
+    div(
+      "stage",
+      div(
+        "section-head",
+        el("b", {}, t("Question") + " " + (i + 1) + " / " + q.questions.length),
+        el("strong", { id: "countdown" }, clockValue() + " " + t("sec")),
+      ),
+      el("progress", { max: q.questions.length, value: i + 1 }),
+      el("p", { class: "stage-team" }, t("Current turn") + " · " + s.teams[team]),
+      el("h1", {}, p.question),
+      div(
+        "answers",
+        optionsText(q, p).map((v, k) => {
+          const b = el(
+            "button",
+            {
+              class:
+                "answer a" +
+                (k % 4) +
+                (entry?.answer === k ? " selected" : "") +
+                (revealed && p.correctAnswer === k ? " correct" : ""),
+              disabled: !!entry,
+              onclick: () => answer(k),
+            },
+            el("b", {}, optionLabel(k)),
+            el("span", {}, v),
+            revealed && p.correctAnswer === k && icon("check"),
+          );
+          return b;
+        }),
+      ),
+      entry &&
+        el(
+          "p",
+          {},
+          t("Recorded") +
+            " · " +
+            (entry.answer === null ? t("Skipped") : optionLabel(entry.answer)),
+        ),
+      revealed && notice(t("Correct answer") + " · " + optionsText(q, p)[p.correctAnswer]),
+      g.explained && revealed && el("p", {}, p.explanation),
+    ),
+    row(
+      prev,
+      next,
+      pause,
+      button(t("Restart timer"), () => {
+        resetClock();
+        render();
+      }),
+      button(t("Reveal answer"), () => {
+        g.revealed.add(i);
+        render();
+      }),
+      expl,
+      skip,
+      button(t("End quiz"), finishGame, "danger"),
+    ),
+    div(
+      "panel",
+      title2(t("Leaderboard")),
+      table(
+        [t("Team"), t("Score"), t("Available marks")],
+        [...result.teams].sort((a, b) => b.score - a.score).map((x) => [x.name, x.score, x.max]),
+      ),
+      row(
+        field(t("Team"), adjustTeam),
+        field(t("Adjustment"), delta),
+        button(t("Apply adjustment"), () => {
+          const n = +delta.value;
+          if (!Number.isInteger(n) || !n || Math.abs(n) > 10000) throw Error("adjustment");
+          s.log.push({ kind: "adjust", team: +adjustTeam.value, delta: n });
+          render();
+        }),
+        undo,
+      ),
+    ),
+  );
+}
+document.addEventListener("keydown", (e) => {
+  if (
+    page !== "Classroom" ||
+    !live ||
+    e.repeat ||
+    e.altKey ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.target.closest("input,textarea,select,[contenteditable]")
+  )
+    return;
+  const k = e.key.toLowerCase();
+  if (k === " " && e.target.closest("button,a")) return;
+  const fn = {
+    " ": pauseClock,
+    arrowright: () => stepQuestion(1),
+    arrowleft: () => stepQuestion(-1),
+    r: () => {
+      live.revealed.add(live.index);
+      render();
+    },
+    f: fullscreen,
+  }[k];
+  if (fn) {
+    e.preventDefault();
+    fn();
+  }
+});
+
+"use strict";
+let settings = { ...Model.defaults },
+  prefWarning = false;
+try {
+  const raw = localStorage.getItem("qm-prefs");
+  if (raw) settings = Model.prefs(JSON.parse(raw));
+} catch {
+  prefWarning = true;
+}
+function savePrefs(p) {
+  settings = Model.prefs(p);
+  try {
+    localStorage.setItem("qm-prefs", JSON.stringify(settings));
+    prefWarning = false;
+  } catch {
+    prefWarning = true;
+    notify(t("Preference warning"), true);
+  }
+}
+const t = (k) => (settings.lang === "ta" ? DICT[k] || k : EN[k] || k);
+let page = "Home",
+  main,
+  content,
+  generation = 0,
+  menuOpen = false,
+  onlineReady = false;
+const primary = [
+  ["Home", "home"],
+  ["Create Quiz", "plus"],
+  ["My Quizzes", "book"],
+  ["Play Quiz", "play"],
+  ["Results", "chart"],
+];
+const secondary = [
+  ["Backup and Restore", "backup"],
+  ["Settings", "settings"],
+  ["Help", "help"],
+];
+let edit = null,
+  review = null,
+  setup = null,
+  live = null,
+  report = null,
+  importText = "",
+  promptState = {},
+  reviewRequired = false;
+function go(next) {
+  if (page === "Classroom" && next !== "Classroom" && live && !confirm(t("Leave game?"))) return;
+  if (page === "Classroom" && next !== "Classroom") {
+    stopClock();
+    live = null;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  if (page === "Create Quiz") flushDraft();
+  document.querySelector("#notices").textContent = "";
+  page = next;
+  menuOpen = false;
+  render();
+  window.scrollTo(0, 0);
+}
+function navigation(items) {
+  return items.map(([name, sym]) =>
+    button(t(name), () => go(name), "nav " + (page === name ? "active" : ""), sym),
+  );
+}
+function conn() {
+  if (STANDALONE) return t("Offline edition");
+  if (!navigator.onLine) return t("Offline");
+  return onlineReady ? t("Offline ready") : t("Online");
+}
+async function render() {
+  const seq = ++generation;
+  document.documentElement.lang = settings.lang;
+  document.body.classList.toggle("presenting", page === "Classroom");
+  const brand = div(
+    "brand",
+    el("img", { src: BRAND, alt: "", width: 42, height: 42 }),
+    div("", el("strong", {}, "AI வகுப்பறை"), el("small", {}, "QUIZ MASTER")),
+  );
+  const side = el(
+    "aside",
+    { class: "sidebar " + (menuOpen ? "open" : "") },
+    brand,
+    el(
+      "nav",
+      { "aria-label": t("Navigation") },
+      navigation(primary),
+      el("hr"),
+      navigation(secondary),
+    ),
+    div("side-foot", el("span", { class: "dot" }), "Quiz Master", el("small", {}, "v1.0.0")),
+  );
+  const bar = div(
+    "topbar",
+    div(
+      "crumb",
+      button(
+        t("Menu"),
+        () => {
+          menuOpen = !menuOpen;
+          side.classList.toggle("open", menuOpen);
+        },
+        "mobile",
+        "menu",
+      ),
+      icon("layers"),
+      el("b", {}, t("Teacher workspace")),
+      el("span", { class: "crumb-tail" }, " /  " + t(page)),
+    ),
+    row(
+      div("connection", el("span", { class: "dot" }), el("span", { id: "conn" }, conn())),
+      button(
+        settings.lang === "ta" ? "English" : "தமிழ்",
+        () => {
+          savePrefs({ ...settings, lang: settings.lang === "ta" ? "en" : "ta" });
+          render();
+        },
+        "language",
+        "lang",
+      ),
+    ),
+  );
+  content = el("section", { id: "content" });
+  main = el(
+    "main",
+    { id: "main", tabindex: "-1" },
+    bar,
+    div(
+      "inner",
+      !Store.persistent && notice(t("Memory warning")),
+      prefWarning && notice(t("Preference warning")),
+      content,
+    ),
+  );
+  document.querySelector("#app").replaceChildren(side, main);
+  const screens = {
+    Home: home,
+    "Create Quiz": builder,
+    "My Quizzes": library,
+    "Play Quiz": playList,
+    Results: results,
+    Review: preview,
+    "Import Quiz": importPage,
+    "AI Prompt": aiPage,
+    Settings: settingsPage,
+    Help: helpPage,
+    "Backup and Restore": backupPage,
+    "Team setup": setupPage,
+    Classroom: playerPage,
+    Report: reportPage,
+  };
+  try {
+    const result = await screens[page]();
+    if (seq === generation) {
+      content.replaceChildren(result);
+      main.focus({ preventScroll: true });
+    }
+  } catch (e) {
+    if (seq === generation) content.replaceChildren(notice(errorText(e)));
+  }
+}
+const sampleIcons = ["leaf", "math", "globe"];
+function sampleCards() {
+  return div(
+    "cards",
+    SAMPLES.map((q, i) =>
+      div(
+        "sample sample" + i,
+        div(
+          "sample-top",
+          div("tile-icon", icon(sampleIcons[i])),
+          el("span", { class: "pill" }, q.medium === "ta" ? "தமிழ்" : "English"),
+        ),
+        el("h3", {}, q.title),
+        el(
+          "p",
+          {},
+          t("Class") +
+            " " +
+            q.class +
+            " · " +
+            q.subject +
+            " · " +
+            q.questions.length +
+            " " +
+            t("questions"),
+        ),
+        row(
+          button(t("Play"), () => startSetup(q), "link", "play"),
+          button(t("Edit copy"), () => newEdit(q), "link"),
+        ),
+      ),
+    ),
+  );
+}
+async function home() {
+  const [qs, ss] = await Promise.all([Store.all("quizzes"), Store.all("sessions")]);
+  const actions = [
+    ["Create Quiz", "plus", "aqua"],
+    ["AI Prompt", "spark", "violet"],
+    ["Import Quiz", "upload", "sky"],
+    ["My Quizzes", "book", "sand"],
+    ["Play sample", "play", "rose"],
+    ["Backup and Restore", "backup", "mint"],
+  ];
+  return div(
+    "",
+    div(
+      "hero",
+      div(
+        "hero-copy",
+        div("hero-label", icon("book"), t("Free for teachers")),
+        el("h1", {}, settings.lang === "ta" ? "வினாடி வினா அரங்கம்" : "Quiz Master Studio"),
+        el("p", {}, t("Tagline")),
+        row(
+          button(t("Create new quiz"), () => newEdit(), "primary-light", "plus"),
+          button(t("Play sample"), () => startSetup(SAMPLES[0]), "hero-link", "play"),
+        ),
+      ),
+      el("img", { class: "hero-art", src: HERO, alt: "" }),
+    ),
+    div(
+      "stats",
+      [
+        [qs.length, "Saved quizzes", "book"],
+        [qs.reduce((n, q) => n + q.questions.length, 0), "Total questions", "layers"],
+        [ss.length, "Completed sessions", "chart"],
+      ].map(([num, label, sym]) =>
+        div(
+          "stat",
+          div("stat-icon", icon(sym)),
+          div("", el("strong", {}, String(num)), el("span", {}, t(label))),
+        ),
+      ),
+    ),
+    title2(t("Quick actions")),
+    div(
+      "quick",
+      actions.map(([label, sym, color]) =>
+        el(
+          "button",
+          {
+            type: "button",
+            class: "quick-card",
+            onclick: () => (label === "Play sample" ? startSetup(SAMPLES[0]) : go(label)),
+          },
+          div("tile-icon " + color, icon(sym)),
+          el("b", {}, t(label)),
+          icon("chevron"),
+        ),
+      ),
+    ),
+    div("section-head", title2(t("Sample quizzes")), el("small", {}, t("Demo note"))),
+    sampleCards(),
+    div("getting", title2(t("Getting started")), el("p", {}, t("Workflow"))),
+  );
+}
+function decorate(q) {
+  return {
+    title: q.title,
+    meta:
+      t("Class") +
+      " " +
+      q.class +
+      " · " +
+      q.subject +
+      " · " +
+      (q.medium === "ta" ? "தமிழ்" : "English") +
+      " · " +
+      q.questions.length +
+      " " +
+      t("questions"),
+  };
+}
+function quizCard(q, playOnly = false) {
+  const d = decorate(q);
+  return div(
+    "panel quiz-card",
+    el("h3", {}, d.title),
+    el("p", {}, d.meta),
+    el("small", {}, t("Modified") + " " + formatDate(q.updatedAt)),
+    row(
+      button(t("Play"), () => startSetup(q), "primary", "play"),
+      !playOnly && button(t("Edit"), () => newEdit(q, true)),
+      !playOnly && button(t("Duplicate"), () => newEdit(q)),
+      button(t("Download JSON"), () => exportQuiz(q)),
+    ),
+    !playOnly &&
+      row(
+        button(t("Question paper"), () => printQuiz(q, false), "link"),
+        button(t("Answer key"), () => printQuiz(q, true), "link"),
+        button(
+          t("Delete"),
+          async () => {
+            if (confirm(t("Delete quiz?"))) {
+              await Store.remove("quizzes", q.id);
+              if (edit?.q.id === q.id) edit = null;
+              render();
+            }
+          },
+          "danger link",
+        ),
+      ),
+  );
+}
+async function library(playOnly = false) {
+  const qs = await Store.all("quizzes"),
+    search = input("", "search"),
+    grade = select([["", "—"], ...classes()], ""),
+    med = select([["", "—"], ...media()], ""),
+    subject = select([["", "—"], ...[...new Set(qs.map((q) => q.subject))].map((k) => [k, k])], ""),
+    sort = select(
+      [
+        ["new", t("Newest")],
+        ["old", t("Oldest")],
+      ],
+      "new",
+    ),
+    list = div("cards");
+  function filter() {
+    const filtered = qs
+      .filter(
+        (q) =>
+          (q.title + " " + q.topic + " " + q.subject)
+            .toLocaleLowerCase()
+            .includes(search.value.toLocaleLowerCase()) &&
+          (!grade.value || q.class === +grade.value) &&
+          (!med.value || q.medium === med.value) &&
+          (!subject.value || q.subject === subject.value),
+      )
+      .sort((a, b) => (sort.value === "new" ? -1 : 1) * a.updatedAt.localeCompare(b.updatedAt));
+    list.replaceChildren(
+      ...(filtered.length ? filtered.map((q) => quizCard(q, playOnly)) : [notice(t("No quizzes"))]),
+    );
+  }
+  for (const n of [search, grade, med, subject, sort]) n.oninput = filter;
+  filter();
+  const drafts = playOnly ? [] : await Store.all("drafts");
+  return div(
+    "",
+    heading(t(playOnly ? "Play Quiz" : "My Quizzes"), t("Device notice")),
+    grid(
+      field(t("Search"), search),
+      field(t("Class"), grade),
+      field(t("Subject"), subject),
+      field(t("Medium"), med),
+      field(t("Sort"), sort),
+    ),
+    list,
+    !playOnly &&
+      drafts.length > 0 &&
+      div(
+        "",
+        title2(t("Drafts")),
+        drafts.map((d) =>
+          row(
+            button(d.title || t("Untitled"), () => resumeEdit(d)),
+            button(
+              t("Delete"),
+              async () => {
+                if (confirm(t("Delete draft?"))) {
+                  await Store.remove("drafts", d.id);
+                  if (edit?.q.id === d.id) edit = null;
+                  render();
+                }
+              },
+              "link danger",
+            ),
+          ),
+        ),
+      ),
+    title2(t("Sample quizzes")),
+    notice(t("Demo note")),
+    sampleCards(),
+  );
+}
+function playList() {
+  return library(true);
+}
+const classes = () => Array.from({ length: 12 }, (_, i) => [i + 1, i + 1]);
+const media = () => [
+  ["ta", "தமிழ்"],
+  ["en", "English"],
+];
+function helpPage() {
+  return div(
+    "",
+    heading(t("Getting started")),
+    div(
+      "panel",
+      el(
+        "ol",
+        { class: "instructions" },
+        ["Help build", "Help AI", "Help play", "Help export", "Help offline"].map((k) =>
+          el("li", {}, t(k)),
+        ),
+      ),
+      notice(t("Privacy")),
+    ),
+  );
+}
+function settingsPage() {
+  const fields = {},
+    p = settings;
+  for (const k of ["teacherName", "schoolName", "district"]) fields[k] = input(p[k]);
+  fields.lang = select(media(), p.lang);
+  fields.medium = select(media(), p.medium);
+  fields.marks = input(p.marks, "number", { min: 1, max: 10000 });
+  fields.timeLimit = input(p.timeLimit, "number", { min: 1, max: 3600 });
+  fields.sound = input("", "checkbox", { checked: p.sound });
+  return div(
+    "",
+    heading(t("Settings"), t("Optional profile")),
+    div(
+      "panel",
+      grid(Object.entries(fields).map(([k, n]) => field(t(k), n))),
+      row(
+        button(
+          t("Save preferences"),
+          () => {
+            const x = {};
+            for (const [k, n] of Object.entries(fields))
+              x[k] =
+                n.type === "checkbox" ? n.checked : n.type === "number" ? Number(n.value) : n.value;
+            savePrefs(x);
+            render();
+            notify(t("Saved"));
+          },
+          "primary",
+        ),
+        button(t("Backup and Restore"), () => go("Backup and Restore")),
+      ),
+    ),
+    div(
+      "panel",
+      title2(t("Offline edition")),
+      button(t("Download offline"), downloadOffline, "", "backup"),
+      button(
+        t("Clear data"),
+        async () => {
+          if (!confirm(t("Clear confirm"))) return;
+          await flushDraft();
+          await Store.restore(
+            {
+              kind: "backup",
+              schemaVersion: "1.0",
+              date: Model.date(),
+              quizzes: [],
+              drafts: [],
+              sessions: [],
+              preferences: Model.defaults,
+            },
+            true,
+          );
+          edit = review = report = null;
+          savePrefs(Model.defaults);
+          go("Home");
+        },
+        "danger",
+      ),
+    ),
+  );
+}
+function downloadOffline() {
+  const a = el("a", {
+    href: STANDALONE ? location.href : "offline/quiz-master-offline.html",
+    download: "AI_Vagupparai_Quiz_Master_Offline.html",
+  });
+  a.click();
+}
+function backupPage() {
+  const mode = select(
+    [
+      ["merge", t("Merge")],
+      ["replace", t("Replace")],
+    ],
+    "merge",
+  );
+  let b = null;
+  const summary = div("note", t("Choose backup"));
+  const restore = button(
+    t("Restore backup"),
+    async () => {
+      if (!b) return;
+      const replace = mode.value === "replace";
+      if (replace && !confirm(t("Replace confirm"))) return;
+      await keepDraft();
+      await Store.restore(b, replace);
+      if (replace) savePrefs(b.preferences);
+      edit = review = report = null;
+      go("My Quizzes");
+      notify(t("Restored"));
+    },
+    "primary",
+  );
+  restore.disabled = true;
+  const uploader = fileInput(
+    (s) => {
+      b = null;
+      restore.disabled = true;
+      summary.textContent = t("Choose backup");
+      b = Model.backup(Model.parse(s));
+      summary.textContent =
+        b.quizzes.length +
+        " " +
+        t("Saved quizzes") +
+        " · " +
+        b.sessions.length +
+        " " +
+        t("Completed sessions") +
+        " · " +
+        b.drafts.length +
+        " " +
+        t("Drafts");
+      restore.disabled = false;
+    },
+    () => {
+      b = null;
+      restore.disabled = true;
+      summary.textContent = t("Choose backup");
+    },
+  );
+  return div(
+    "",
+    heading(t("Backup and Restore"), t("Device notice")),
+    div(
+      "panel",
+      title2(t("Complete backup")),
+      el("p", {}, t("Backup contents")),
+      button(
+        t("Download backup"),
+        async () => {
+          await keepDraft();
+          const data = await Store.snapshot(settings);
+          jsonFile("Backup_" + data.date.slice(0, 10), data);
+          notify(t("Backup requested"));
+        },
+        "primary",
+        "backup",
+      ),
+    ),
+    div(
+      "panel",
+      title2(t("Restore backup")),
+      notice(t("Merge detail")),
+      grid(field(t("Backup file"), uploader), field(t("Restore mode"), mode)),
+      summary,
+      restore,
+    ),
+    div(
+      "panel",
+      title2(t("Offline edition")),
+      button(t("Download offline"), downloadOffline, "", "backup"),
+    ),
+  );
+}
+async function boot() {
+  await Store.open();
+  await render();
+  if (!STANDALONE && location.protocol !== "file:" && "serviceWorker" in navigator) {
+    try {
+      await navigator.serviceWorker.register("./sw.js");
+      await navigator.serviceWorker.ready;
+      onlineReady = true;
+    } catch {}
+  }
+  statusUpdate();
+}
+function statusUpdate() {
+  const n = document.querySelector("#conn");
+  if (n) n.textContent = conn();
+}
+window.addEventListener("online", statusUpdate);
+window.addEventListener("offline", statusUpdate);
+window.addEventListener("beforeunload", (e) => {
+  if (live || edit?.dirty) {
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+boot();
+
+</script>
+</body></html>

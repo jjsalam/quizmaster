@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Exploring fractions",
+  "class": 6,
+  "subject": "Mathematics",
+  "topic": "Exploring fractions",
+  "medium": "en",
+  "teacherName": "",
+  "schoolName": "",
+  "sourceStatus": "unverified",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "question": "Which fraction is equivalent to one half?",
+      "options": [
+        "2/4",
+        "1/4",
+        "3/4",
+        "2/3"
+      ],
+      "correctAnswer": 0,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "question": "What is 1/4 + 2/4?",
+      "options": [
+        "1/2",
+        "3/4",
+        "3/8",
+        "1/4"
+      ],
+      "correctAnswer": 1,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "question": "Which fraction is the smallest?",
+      "options": [
+        "1/2",
+        "1/3",
+        "1/8",
+        "1/4"
+      ],
+      "correctAnswer": 2,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "question": "What is 5/6 − 2/6 in simplest form?",
+      "options": [
+        "2/3",
+        "3/4",
+        "1/3",
+        "1/2"
+      ],
+      "correctAnswer": 3,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "question": "A ribbon is cut into five equal pieces. What fraction is one piece?",
+      "options": [
+        "1/5",
+        "5/1",
+        "1/4",
+        "5/5"
+      ],
+      "correctAnswer": 0,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "question": "What is 3/4 of 20?",
+      "options": [
+        "5",
+        "15",
+        "10",
+        "12"
+      ],
+      "correctAnswer": 1,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "question": "Which is an improper fraction?",
+      "options": [
+        "1/2",
+        "2/3",
+        "7/4",
+        "3/5"
+      ],
+      "correctAnswer": 2,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "question": "What is the denominator of 4/9?",
+      "options": [
+        "4",
+        "13",
+        "5",
+        "9"
+      ],
+      "correctAnswer": 3,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q9",
+      "type": "true_false",
+      "question": "Two thirds is greater than one half.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": 0,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    },
+    {
+      "id": "q10",
+      "type": "true_false",
+      "question": "Three eighths equals three fourths.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": 1,
+      "explanation": "",
+      "marks": 10,
+      "timeLimit": 20
+    }
+  ]
+}
